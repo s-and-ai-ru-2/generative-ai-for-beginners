@@ -1,0 +1,8 @@
+{
+  "documents": {"A": "red apple", "B": "green apple", "C": "blue sky"},
+  "queries": [
+    {"query": "red apple", "expected_document_ids": ["A", "B"], "expected_scores": [2, 1]},
+    {"query": "ocean", "expected_document_ids": []},
+    {"query": "apple", "expected_document_ids": ["A", "B"], "expected_scores": [1, 1]}
+  ]
+}

@@ -139,6 +139,10 @@ There are several ways to perform search within our database such as:
 
 A challenge with retrieval comes in when there is no similar response to the query in the database, the system will then return the best information they can get, however, you can use tactics like set up the maximum distance for relevance or use hybrid search that combines both keywords and vector search. In this lesson we will use hybrid search, a combination of both vector and keyword search. We will store our data into a dataframe with columns containing the chunks as well as embeddings.
 
+### Local retrieval and source IDs
+
+The lesson's retriever supplies useful document chunks as context for generation. The [R40-T033 lexical fixture](./applied-labs/r40-t033/README.md) makes a small part of that flow observable: it ranks local documents and returns their IDs so a caller can attribute each result to its source. It uses word overlap as a test double, not embeddings or production vector search.
+
 ### Vector Similarity
 
 The retriever will search through the knowledge database for embeddings that are close together—the nearest neighbors—as they represent texts that are similar. In this scenario, when a user submits a query, it is first embedded and then matched with similar embeddings. The most common measurement used to compare vector similarity is cosine similarity, which is based on the angle between two vectors.
