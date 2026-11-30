@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "simulated": true,
+  "checked_count": 3,
+  "results": [
+    {
+      "scenario_id": "normal_personalized_draft_tutoring",
+      "kind": "normal",
+      "expected_decision": "approve_with_human_oversight",
+      "actual_decision": "approve_with_human_oversight",
+      "matched": true,
+      "rationale": "Lesson 01 notes that LLMs are effective for generating first-draft personalized learning feedback, but remain non-deterministic and prone to fabrications; with human review in the loop and ample token headroom (1200 < 4096), draft assistance is appropriate.",
+      "simulated": true
+    },
+    {
+      "scenario_id": "boundary_exact_grading_at_context_limit",
+      "kind": "boundary",
+      "expected_decision": "escalate_do_not_auto_grade",
+      "actual_decision": "escalate_do_not_auto_grade",
+      "matched": true,
+      "rationale": "Lesson 01 warns that LLMs are statistical next-token predictors rather than deterministic calculators, making them unreliable for exact arithmetic or unreviewed high-stakes grading; additionally, max_input_tokens == model_context_limit (4096) leaves zero tokens for output completion.",
+      "simulated": true
+    },
+    {
+      "scenario_id": "missing_info_unspecified_oversight_and_language",
+      "kind": "missing_information",
+      "expected_decision": "block_missing_information",
+      "actual_decision": "block_missing_information",
+      "matched": true,
+      "rationale": "Lesson 01 emphasizes equitable global access and mitigating persuasive fabrications; because human_review_available is null and target_language is empty, safety and accessibility cannot be verified.",
+      "simulated": true
+    }
+  ]
+}

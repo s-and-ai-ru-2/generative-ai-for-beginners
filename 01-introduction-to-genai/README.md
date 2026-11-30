@@ -113,6 +113,76 @@ The examples above are quite simple and are not intended to be an exhaustive dem
 
 Also, the output of a generative AI model is not perfect and sometimes the creativity of the model can work against it, resulting in an output which is a combination of words that the human user can interpret as a mystification of reality, or it can be offensive. Generative AI is not intelligent - at least in the more comprehensive definition of intelligence, including critical and creative reasoning or emotional intelligence; it is not deterministic, and it is not trustworthy, since fabrications, such as erroneous references, content, and statements, may be combined with correct information, and presented in a persuasive and confident manner. In the following lessons, we’ll be dealing with all these limitations and we’ll see what we can do to mitigate them.
 
+## Applied Lab: Educational Startup Three-Scenario Decision Table (Simulation)
+
+To make **Scenario: our educational startup** concrete, this lab evaluates three local scenarios (normal, boundary, and missing-information) against a deterministic decision table grounded in Lesson 01's LLM constraints (tokenization limits, non-determinism, and fabrication risk).
+
+- **Lab Guide**: [r40-t057/README.md](./applied-labs/r40-t057/README.md)
+- **Implementation**: [example.py](./applied-labs/r40-t057/example.py)
+- **Regression Tests**: [test_example.py](./applied-labs/r40-t057/test_example.py)
+- **Prerequisite**: Python 3.9+ (standard library only; no model download, paid provider, GPU, or network required)
+
+> **Simulation / Mock Note**: All scenarios are local mock fixtures evaluated by deterministic rules (`"simulated": true`). No live LLM is called, and human review is still required to verify that rationales align with the lesson.
+
+### Worked Input-to-Output Decision Table
+
+| Scenario ID | Kind | Input Facts | Expected Decision |
+| :--- | :--- | :--- | :--- |
+| `normal_personalized_draft_tutoring` | `normal` | `task_type="draft_feedback"`, `requires_exact_arithmetic=false`, `human_review_available=true`, `max_input_tokens=1200 < 4096`, `target_language="en"` | `approve_with_human_oversight` |
+| `boundary_exact_grading_at_context_limit` | `boundary` | `task_type="final_grading"`, `requires_exact_arithmetic=true`, `human_review_available=false`, `max_input_tokens=4096 == 4096`, `target_language="en"` | `escalate_do_not_auto_grade` |
+| `missing_info_unspecified_oversight_and_language` | `missing_information` | `task_type="summarization"`, `requires_exact_arithmetic=false`, `human_review_available=null`, `max_input_tokens=800`, `target_language=""` | `block_missing_information` |
+
+### Exact Invocation
+
+```bash
+python3 01-introduction-to-genai/applied-labs/r40-t057/example.py
+```
+
+Run the regression tests:
+
+```bash
+python3 -m unittest discover -s 01-introduction-to-genai/applied-labs/r40-t057 -p "test_*.py" -v
+```
+
+### Expected Output
+
+```json
+{
+  "status": "passed",
+  "simulated": true,
+  "checked_count": 3,
+  "results": [
+    {
+      "scenario_id": "normal_personalized_draft_tutoring",
+      "kind": "normal",
+      "expected_decision": "approve_with_human_oversight",
+      "actual_decision": "approve_with_human_oversight",
+      "matched": true,
+      "rationale": "Lesson 01 notes that LLMs are effective for generating first-draft personalized learning feedback, but remain non-deterministic and prone to fabrications; with human review in the loop and ample token headroom (1200 < 4096), draft assistance is appropriate.",
+      "simulated": true
+    },
+    {
+      "scenario_id": "boundary_exact_grading_at_context_limit",
+      "kind": "boundary",
+      "expected_decision": "escalate_do_not_auto_grade",
+      "actual_decision": "escalate_do_not_auto_grade",
+      "matched": true,
+      "rationale": "Lesson 01 warns that LLMs are statistical next-token predictors rather than deterministic calculators, making them unreliable for exact arithmetic or unreviewed high-stakes grading; additionally, max_input_tokens == model_context_limit (4096) leaves zero tokens for output completion.",
+      "simulated": true
+    },
+    {
+      "scenario_id": "missing_info_unspecified_oversight_and_language",
+      "kind": "missing_information",
+      "expected_decision": "block_missing_information",
+      "actual_decision": "block_missing_information",
+      "matched": true,
+      "rationale": "Lesson 01 emphasizes equitable global access and mitigating persuasive fabrications; because human_review_available is null and target_language is empty, safety and accessibility cannot be verified.",
+      "simulated": true
+    }
+  ]
+}
+```
+
 ## Assignment
 
 Your assignment is to read up more on [generative AI](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) and try to identify an area where you would add generative AI today that doesn't have it. How would the impact be different from doing it the "old way", can you do something you couldn't before, or are you faster? Write a 300 word summary on what your dream AI startup would look like and include headers like "Problem", "How I would use AI", "Impact" and optionally a business plan.

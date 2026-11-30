@@ -1,0 +1,10 @@
+test_boundary_no_human_review_on_non_math_escalates (test_example.StartupScenarioDecisionTests.test_boundary_no_human_review_on_non_math_escalates) ... ok
+test_cli_fresh_process_normal_and_failure_exit_codes (test_example.StartupScenarioDecisionTests.test_cli_fresh_process_normal_and_failure_exit_codes) ... ok
+test_deliberate_decision_change_fails_checker (test_example.StartupScenarioDecisionTests.test_deliberate_decision_change_fails_checker) ... ok
+test_missing_information_empty_task_type_blocks (test_example.StartupScenarioDecisionTests.test_missing_information_empty_task_type_blocks) ... ok
+test_published_three_scenarios_match_decision_table (test_example.StartupScenarioDecisionTests.test_published_three_scenarios_match_decision_table) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.152s
+
+OK

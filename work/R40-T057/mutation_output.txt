@@ -1,0 +1,34 @@
+Mutated unittest exit code: 1
+test_boundary_no_human_review_on_non_math_escalates (test_example.StartupScenarioDecisionTests.test_boundary_no_human_review_on_non_math_escalates) ... ok
+test_cli_fresh_process_normal_and_failure_exit_codes (test_example.StartupScenarioDecisionTests.test_cli_fresh_process_normal_and_failure_exit_codes) ... FAIL
+test_deliberate_decision_change_fails_checker (test_example.StartupScenarioDecisionTests.test_deliberate_decision_change_fails_checker) ... ok
+test_missing_information_empty_task_type_blocks (test_example.StartupScenarioDecisionTests.test_missing_information_empty_task_type_blocks) ... ok
+test_published_three_scenarios_match_decision_table (test_example.StartupScenarioDecisionTests.test_published_three_scenarios_match_decision_table) ... FAIL
+
+======================================================================
+FAIL: test_cli_fresh_process_normal_and_failure_exit_codes (test_example.StartupScenarioDecisionTests.test_cli_fresh_process_normal_and_failure_exit_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t057_mutation_rmw20uki/test_example.py", line 76, in test_cli_fresh_process_normal_and_failure_exit_codes
+    self.assertEqual(ok_proc.returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_published_three_scenarios_match_decision_table (test_example.StartupScenarioDecisionTests.test_published_three_scenarios_match_decision_table)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t057_mutation_rmw20uki/test_example.py", line 24, in test_published_three_scenarios_match_decision_table
+    report = example.check_decision_table(example.PUBLISHED_SCENARIOS)
+  File "/private/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t057_mutation_rmw20uki/example.py", line 175, in check_decision_table
+    raise DecisionTableError(
+        "Decision table mismatch: " + "; ".join(mismatches)
+    )
+example.DecisionTableError: Decision table mismatch: boundary_exact_grading_at_context_limit: expected 'approve_with_human_oversight', got 'escalate_do_not_auto_grade'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.084s
+
+FAILED (failures=2)
+
+Mutation check PASSED: deliberate decision change caused non-zero failure.
