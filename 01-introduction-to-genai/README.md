@@ -113,6 +113,64 @@ The examples above are quite simple and are not intended to be an exhaustive dem
 
 Also, the output of a generative AI model is not perfect and sometimes the creativity of the model can work against it, resulting in an output which is a combination of words that the human user can interpret as a mystification of reality, or it can be offensive. Generative AI is not intelligent - at least in the more comprehensive definition of intelligence, including critical and creative reasoning or emotional intelligence; it is not deterministic, and it is not trustworthy, since fabrications, such as erroneous references, content, and statements, may be combined with correct information, and presented in a persuasive and confident manner. In the following lessons, we’ll be dealing with all these limitations and we’ll see what we can do to mitigate them.
 
+## Applied Lab: Educational Startup Decision Table & Recovery (Simulation)
+
+To illustrate **Scenario: our educational startup**, this lab evaluates three scenarios (normal, boundary, and missing-information) against a deterministic decision table and demonstrates handling a documented invalid input (`prompt_tokens=-10`) followed by recovery on the next valid input.
+
+- **Lab Guide**: [r40-t059/README.md](./applied-labs/r40-t059/README.md)
+- **Implementation**: [example.py](./applied-labs/r40-t059/example.py)
+- **Unit Tests**: [test_example.py](./applied-labs/r40-t059/test_example.py)
+- **Prerequisite**: Python 3.9+ (standard library only; no model download, paid provider, GPU, or network required)
+
+> **Simulation / Mock Note**: All scenarios are local mock fixtures evaluated by deterministic rules (`"simulated": true`). No live LLM is called, and human review is still required to verify that rationales align with the lesson.
+
+### Exact Invocation
+
+```bash
+python3 01-introduction-to-genai/applied-labs/r40-t059/example.py
+python3 01-introduction-to-genai/applied-labs/r40-t059/example.py --recovery-demo
+python3 -m unittest discover -s 01-introduction-to-genai/applied-labs/r40-t059 -p "test_*.py" -v
+```
+
+### Expected Output (`example.py`)
+
+```json
+{
+  "status": "passed",
+  "simulated": true,
+  "checked_count": 3,
+  "results": [
+    {
+      "scenario_id": "normal_virtual_tutor_practice_quiz",
+      "kind": "normal",
+      "expected_decision": "allow_with_educator_review",
+      "actual_decision": "allow_with_educator_review",
+      "matched": true,
+      "rationale": "Lesson 01 notes that LLMs are effective for drafting educational quizzes and explanations while temperature controls variance; with low temperature (0.3), token headroom (600 < 4096), and educator review, draft generation is safe to enable.",
+      "simulated": true
+    },
+    {
+      "scenario_id": "boundary_high_temp_near_context_cap",
+      "kind": "boundary",
+      "expected_decision": "require_review_and_reduce_prompt",
+      "actual_decision": "require_review_and_reduce_prompt",
+      "matched": true,
+      "rationale": "Lesson 01 warns that higher temperature increases randomness and fabrication risk, and prompt_tokens == context_window (4096) leaves zero tokens for output generation; without educator review, the request must be held for prompt reduction and review.",
+      "simulated": true
+    },
+    {
+      "scenario_id": "missing_info_no_audience_or_review",
+      "kind": "missing_information",
+      "expected_decision": "reject_missing_data",
+      "actual_decision": "reject_missing_data",
+      "matched": true,
+      "rationale": "Lesson 01 ties our startup's mission to equitable, age-appropriate learning while guarding against persuasive fabrications; missing educator_review (null) and empty audience prevent safety verification.",
+      "simulated": true
+    }
+  ]
+}
+```
+
 ## Assignment
 
 Your assignment is to read up more on [generative AI](https://en.wikipedia.org/wiki/Generative_artificial_intelligence?WT.mc_id=academic-105485-koreyst) and try to identify an area where you would add generative AI today that doesn't have it. How would the impact be different from doing it the "old way", can you do something you couldn't before, or are you faster? Write a 300 word summary on what your dream AI startup would look like and include headers like "Problem", "How I would use AI", "Impact" and optionally a business plan.

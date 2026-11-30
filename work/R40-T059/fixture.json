@@ -1,0 +1,44 @@
+[
+  {
+    "input_facts": {
+      "scenario_id": "normal_virtual_tutor_practice_quiz",
+      "kind": "normal",
+      "use_case": "practice_quiz_generation",
+      "temperature": 0.3,
+      "prompt_tokens": 600,
+      "context_window": 4096,
+      "educator_review": true,
+      "audience": "high_school_biology"
+    },
+    "expected_decision": "allow_with_educator_review",
+    "rationale": "Lesson 01 notes that LLMs are effective for drafting educational quizzes and explanations while temperature controls variance; with low temperature (0.3), token headroom (600 < 4096), and educator review, draft generation is safe to enable."
+  },
+  {
+    "input_facts": {
+      "scenario_id": "boundary_high_temp_near_context_cap",
+      "kind": "boundary",
+      "use_case": "personalized_study_summary",
+      "temperature": 1.0,
+      "prompt_tokens": 4096,
+      "context_window": 4096,
+      "educator_review": false,
+      "audience": "middle_school_history"
+    },
+    "expected_decision": "require_review_and_reduce_prompt",
+    "rationale": "Lesson 01 warns that higher temperature increases randomness and fabrication risk, and prompt_tokens == context_window (4096) leaves zero tokens for output generation; without educator review, the request must be held for prompt reduction and review."
+  },
+  {
+    "input_facts": {
+      "scenario_id": "missing_info_no_audience_or_review",
+      "kind": "missing_information",
+      "use_case": "personalized_study_summary",
+      "temperature": 0.5,
+      "prompt_tokens": 450,
+      "context_window": 4096,
+      "educator_review": null,
+      "audience": ""
+    },
+    "expected_decision": "reject_missing_data",
+    "rationale": "Lesson 01 ties our startup's mission to equitable, age-appropriate learning while guarding against persuasive fabrications; missing educator_review (null) and empty audience prevent safety verification."
+  }
+]

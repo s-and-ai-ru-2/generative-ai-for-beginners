@@ -1,0 +1,10 @@
+test_cli_fresh_process_normal_recovery_and_failure_exit_codes (test_example.StartupScenarioAndRecoveryTests.test_cli_fresh_process_normal_recovery_and_failure_exit_codes) ... ok
+test_deliberate_decision_change_fails_checker (test_example.StartupScenarioAndRecoveryTests.test_deliberate_decision_change_fails_checker) ... ok
+test_invalid_input_error_and_recovery_on_next_valid_input (test_example.StartupScenarioAndRecoveryTests.test_invalid_input_error_and_recovery_on_next_valid_input) ... ok
+test_published_three_scenarios_match_decision_table (test_example.StartupScenarioAndRecoveryTests.test_published_three_scenarios_match_decision_table) ... ok
+test_strict_evaluation_rejects_invalid_temperature (test_example.StartupScenarioAndRecoveryTests.test_strict_evaluation_rejects_invalid_temperature) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.221s
+
+OK

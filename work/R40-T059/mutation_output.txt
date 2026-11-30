@@ -1,0 +1,34 @@
+Mutated unittest exit code: 1
+test_cli_fresh_process_normal_recovery_and_failure_exit_codes (test_example.StartupScenarioAndRecoveryTests.test_cli_fresh_process_normal_recovery_and_failure_exit_codes) ... FAIL
+test_deliberate_decision_change_fails_checker (test_example.StartupScenarioAndRecoveryTests.test_deliberate_decision_change_fails_checker) ... ok
+test_invalid_input_error_and_recovery_on_next_valid_input (test_example.StartupScenarioAndRecoveryTests.test_invalid_input_error_and_recovery_on_next_valid_input) ... ok
+test_published_three_scenarios_match_decision_table (test_example.StartupScenarioAndRecoveryTests.test_published_three_scenarios_match_decision_table) ... FAIL
+test_strict_evaluation_rejects_invalid_temperature (test_example.StartupScenarioAndRecoveryTests.test_strict_evaluation_rejects_invalid_temperature) ... ok
+
+======================================================================
+FAIL: test_cli_fresh_process_normal_recovery_and_failure_exit_codes (test_example.StartupScenarioAndRecoveryTests.test_cli_fresh_process_normal_recovery_and_failure_exit_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t059_mutation_usj556vv/test_example.py", line 86, in test_cli_fresh_process_normal_recovery_and_failure_exit_codes
+    self.assertEqual(ok_proc.returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_published_three_scenarios_match_decision_table (test_example.StartupScenarioAndRecoveryTests.test_published_three_scenarios_match_decision_table)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t059_mutation_usj556vv/test_example.py", line 24, in test_published_three_scenarios_match_decision_table
+    report = example.check_decision_table(example.PUBLISHED_SCENARIOS)
+  File "/private/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t059_mutation_usj556vv/example.py", line 203, in check_decision_table
+    raise DecisionTableError(
+        "Decision table mismatch: " + "; ".join(mismatches)
+    )
+example.DecisionTableError: Decision table mismatch: boundary_high_temp_near_context_cap: expected 'allow_with_educator_review', got 'require_review_and_reduce_prompt'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.073s
+
+FAILED (failures=2)
+
+Mutation check PASSED: deliberate decision change caused non-zero failure.
