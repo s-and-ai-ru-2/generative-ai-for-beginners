@@ -1,0 +1,6 @@
+{
+  "batch": [[[0, 255], [128, 64]]],
+  "expected_shape": [1, 2, 2],
+  "expected_endpoints": {"0": 0.0, "255": 1.0},
+  "invalid_pixels": [-1, 256]
+}

@@ -128,6 +128,10 @@ Run it with `python app.py`. You'll get a PNG saved under `images/`.
 
 ## Editing images
 
+### Local image-batch preprocessing example
+
+The [R40-T035 applied example](./applied-labs/r40-t035/README.md) checks a synthetic batch's spatial dimensions and normalizes its 0–255 pixels to 0–1 before passing it to a callable local adapter. This illustrates preprocessing and shape preservation only; it does not define the request format for a real image-generation service or measure model quality.
+
 `gpt-image` models can **edit** an existing image: provide the image, an optional **mask** (which marks the area to change), and a prompt describing the change. Like generation, edits are returned as base64.
 
 ```python
