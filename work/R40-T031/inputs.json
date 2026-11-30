@@ -1,0 +1,17 @@
+[
+  {
+    "name": "normal",
+    "facts": {"prompt": "Explain prompt engineering in two sentences.", "requested_output_tokens": 80, "max_output_tokens": 128},
+    "expected_decision": "send_request"
+  },
+  {
+    "name": "boundary",
+    "facts": {"prompt": "Summarize the lesson.", "requested_output_tokens": 128, "max_output_tokens": 128},
+    "expected_decision": "send_request"
+  },
+  {
+    "name": "missing_information",
+    "facts": {"prompt": "   ", "requested_output_tokens": 80, "max_output_tokens": 128},
+    "expected_decision": "ask_for_prompt"
+  }
+]

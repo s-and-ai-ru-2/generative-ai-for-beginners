@@ -215,6 +215,10 @@ Now that we learned how to set up and configure openai, it's time to build your 
 
 ## Different types of prompts, for different things
 
+### Local request preflight example
+
+The [R40-T031 applied example](./applied-labs/r40-t031/README.md) demonstrates how a text generation app can check that a prompt is present and that a requested output fits its configured `max_output_tokens` limit before preparing a request. Its normal and exact-limit cases are allowed; a missing prompt asks the user for the missing information. The example is a local decision table and does not call a model or estimate real tokenizer behavior.
+
 Now you've seen how to generate text using a prompt. You even have a program up and running that you can modify and change to generate different types of text.
 
 Prompts can be used for all sorts of tasks. For example:
