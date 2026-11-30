@@ -1,0 +1,6 @@
+[
+  {"name": "budget_boundary", "prompt": "one two three four", "budget": 3, "expected_retained_tokens": ["one", "two", "three"], "expected_removed_token_count": 1},
+  {"name": "empty_input", "prompt": "", "budget": 3, "expected_retained_tokens": [], "expected_removed_token_count": 0},
+  {"name": "invalid_missing_prompt", "prompt": null, "budget": 3, "expected_error": "prompt must be a string"},
+  {"name": "negative_budget", "prompt": "one", "budget": -1, "expected_error": "non-negative integer"}
+]

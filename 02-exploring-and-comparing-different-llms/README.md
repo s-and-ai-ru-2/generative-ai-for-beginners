@@ -167,6 +167,10 @@ This can be overcome through RAG, a technique that augments prompt with external
 
 This technique is very helpful when a business doesn’t have enough data, enough time, or resources to fine-tune an LLM, but still wishes to improve performance on a specific workload and reduce risks of hallucinated, outdated, or unsupported answers.
 
+### Local prompt-budget preflight
+
+Before adding retrieved chunks or other context to a prompt, an app can report how much of its configured input budget will be retained. The [R40-T032 local example](./applied-labs/r40-t032/README.md) demonstrates this with whitespace-separated fixture tokens: budget `3` retains `one two three` from `one two three four` and reports one removed token; empty input retains none. The split is a teaching approximation, not a model tokenizer, so it does not predict a provider's actual token count or context-window behavior.
+
 ### Fine-tuned model
 
 Fine-tuning is a process that leverages transfer learning to ‘adapt’ the model to a downstream task or to solve a specific problem. Differently from few-shot learning and RAG, it results in a new model being generated, with updated weights and biases. It requires a set of training examples consisting of a single input (the prompt) and its associated output (the completion).
