@@ -1,0 +1,62 @@
+Mutated unittest exit code: 1
+test_applied_questions_executable_checks_pass (test_example.ImageBatchNormalizationTests.test_applied_questions_executable_checks_pass) ... FAIL
+test_boundary_multi_image_batch_and_exact_endpoints (test_example.ImageBatchNormalizationTests.test_boundary_multi_image_batch_and_exact_endpoints) ... FAIL
+test_cli_fresh_process_normal_qa_and_failure_exit_codes (test_example.ImageBatchNormalizationTests.test_cli_fresh_process_normal_qa_and_failure_exit_codes) ... FAIL
+test_default_batch_preserves_shape_and_scales_to_unit_range (test_example.ImageBatchNormalizationTests.test_default_batch_preserves_shape_and_scales_to_unit_range) ... FAIL
+test_negative_and_over_255_pixels_are_rejected (test_example.ImageBatchNormalizationTests.test_negative_and_over_255_pixels_are_rejected) ... ok
+test_ragged_or_empty_or_non_numeric_batches_fail (test_example.ImageBatchNormalizationTests.test_ragged_or_empty_or_non_numeric_batches_fail) ... ok
+
+======================================================================
+FAIL: test_applied_questions_executable_checks_pass (test_example.ImageBatchNormalizationTests.test_applied_questions_executable_checks_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t060_mutation_n0vrd_2v/test_example.py", line 62, in test_applied_questions_executable_checks_pass
+    qa_report = example.verify_applied_questions()
+  File "/private/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t060_mutation_n0vrd_2v/example.py", line 163, in verify_applied_questions
+    raise AssertionError("Applied question executable verification failed.")
+AssertionError: Applied question executable verification failed.
+
+======================================================================
+FAIL: test_boundary_multi_image_batch_and_exact_endpoints (test_example.ImageBatchNormalizationTests.test_boundary_multi_image_batch_and_exact_endpoints)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t060_mutation_n0vrd_2v/test_example.py", line 41, in test_boundary_multi_image_batch_and_exact_endpoints
+    self.assertEqual(report["normalized_batch"], [[[0.0, 1.0]], [[1.0, 0.0]]])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [[[0.0, 255.0]], [[255.0, 0.0]]] != [[[0.0, 1.0]], [[1.0, 0.0]]]
+
+First differing element 0:
+[[0.0, 255.0]]
+[[0.0, 1.0]]
+
+- [[[0.0, 255.0]], [[255.0, 0.0]]]
+?         ^^^        ^^^
+
++ [[[0.0, 1.0]], [[1.0, 0.0]]]
+?         ^        ^
+
+
+======================================================================
+FAIL: test_cli_fresh_process_normal_qa_and_failure_exit_codes (test_example.ImageBatchNormalizationTests.test_cli_fresh_process_normal_qa_and_failure_exit_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t060_mutation_n0vrd_2v/test_example.py", line 87, in test_cli_fresh_process_normal_qa_and_failure_exit_codes
+    self.assertEqual(qa_proc.returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_default_batch_preserves_shape_and_scales_to_unit_range (test_example.ImageBatchNormalizationTests.test_default_batch_preserves_shape_and_scales_to_unit_range)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t060_mutation_n0vrd_2v/test_example.py", line 28, in test_default_batch_preserves_shape_and_scales_to_unit_range
+    self.assertEqual(report["max_pixel"], 1.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 255.0 != 1.0
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.170s
+
+FAILED (failures=4)
+
+Mutation check PASSED: deliberate wrong result caused non-zero failure.

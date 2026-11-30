@@ -186,6 +186,65 @@ Also work through the notebooks in [python/](./python) (`aoai-assignment.ipynb` 
 
 ## Great work! Continue your learning
 
+## Applied Lab: Synthetic Image Batch Validation & Normalization (Simulation)
+
+Before passing image inputs into a vision or image-generation pipeline, preprocessing validates spatial dimensions (`N × H × W`) and normalizes pixel values from `0..255` to `0..1`. This lab verifies preprocessing invariants only (shape preservation and range scaling), not image-generation model quality.
+
+- **Lab Guide**: [r40-t060/README.md](./applied-labs/r40-t060/README.md)
+- **Implementation**: [example.py](./applied-labs/r40-t060/example.py)
+- **Unit Tests**: [test_example.py](./applied-labs/r40-t060/test_example.py)
+- **Prerequisite**: Python 3.9+ (standard library only; no model download, paid provider, GPU, or network required)
+
+> **Simulation / Preprocessing Note**: This lab runs locally over synthetic nested-list fixtures (`"simulated": true`). It makes no claims about real hardware, cloud service behavior, or trained-model performance.
+
+### Exact Invocation
+
+```bash
+python3 09-building-image-applications/applied-labs/r40-t060/example.py
+python3 09-building-image-applications/applied-labs/r40-t060/example.py --questions
+python3 -m unittest discover -s 09-building-image-applications/applied-labs/r40-t060 -p "test_*.py" -v
+```
+
+### Default Fixture
+
+```json
+[
+  [
+    [0, 255],
+    [128, 64]
+  ]
+]
+```
+
+### Expected Output
+
+```json
+{
+  "status": "ok",
+  "simulated": true,
+  "disclaimer": "Local preprocessing simulation only (Python stdlib); verifies NxHxW shape and 0..255 -> 0..1 scaling, not image-generation model quality.",
+  "shape": [
+    1,
+    2,
+    2
+  ],
+  "min_pixel": 0.0,
+  "max_pixel": 1.0,
+  "normalized_batch": [
+    [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.5019607843137255,
+        0.25098039215686274
+      ]
+    ]
+  ]
+}
+```
+
 After completing this lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to keep leveling up your Generative AI knowledge!
 
 Head to lesson 10 to keep learning.

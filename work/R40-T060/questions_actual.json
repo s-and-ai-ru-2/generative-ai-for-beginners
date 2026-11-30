@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "simulated": true,
+  "verified_questions": 3,
+  "q1_shape": [
+    1,
+    2,
+    2
+  ],
+  "q2_error": "Out-of-range pixel at [0][0][1]: 256 (expected 0..255).",
+  "q3_policy": "reject_out_of_range"
+}

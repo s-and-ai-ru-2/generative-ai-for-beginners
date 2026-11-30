@@ -1,0 +1,11 @@
+test_applied_questions_executable_checks_pass (test_example.ImageBatchNormalizationTests.test_applied_questions_executable_checks_pass) ... ok
+test_boundary_multi_image_batch_and_exact_endpoints (test_example.ImageBatchNormalizationTests.test_boundary_multi_image_batch_and_exact_endpoints) ... ok
+test_cli_fresh_process_normal_qa_and_failure_exit_codes (test_example.ImageBatchNormalizationTests.test_cli_fresh_process_normal_qa_and_failure_exit_codes) ... ok
+test_default_batch_preserves_shape_and_scales_to_unit_range (test_example.ImageBatchNormalizationTests.test_default_batch_preserves_shape_and_scales_to_unit_range) ... ok
+test_negative_and_over_255_pixels_are_rejected (test_example.ImageBatchNormalizationTests.test_negative_and_over_255_pixels_are_rejected) ... ok
+test_ragged_or_empty_or_non_numeric_batches_fail (test_example.ImageBatchNormalizationTests.test_ragged_or_empty_or_non_numeric_batches_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.222s
+
+OK

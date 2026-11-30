@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "simulated": true,
+  "disclaimer": "Local preprocessing simulation only (Python stdlib); verifies NxHxW shape and 0..255 -> 0..1 scaling, not image-generation model quality.",
+  "shape": [
+    1,
+    2,
+    2
+  ],
+  "min_pixel": 0.0,
+  "max_pixel": 1.0,
+  "normalized_batch": [
+    [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.5019607843137255,
+        0.25098039215686274
+      ]
+    ]
+  ]
+}
