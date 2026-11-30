@@ -196,6 +196,61 @@ A: All three can help. Start with prompt engineering and context for quick impro
 
 Read up more on how you can [use RAG](https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?WT.mc_id=academic-105485-koreyst) for your business.
 
+## Applied Lab: Whitespace-Token Budget Preflight Check (Simulation)
+
+Before sending prompts to a model, teams check prompt length against a configured token budget and handle truncation explicitly. This lab provides a deterministic local whitespace-token fixture and compares three small controlled budget configurations using `retention_ratio`.
+
+- **Lab Guide**: [r40-t058/README.md](./applied-labs/r40-t058/README.md)
+- **Implementation**: [example.py](./applied-labs/r40-t058/example.py)
+- **Unit Tests**: [test_example.py](./applied-labs/r40-t058/test_example.py)
+- **Prerequisite**: Python 3.9+ (standard library only; no model download, paid provider, GPU, or network required)
+
+> **Teaching Approximation & Simulation Note**: This lab uses whitespace splitting (`prompt.split()`) as a **teaching approximation, not the model's real tokenizer** (e.g., BPE or SentencePiece), and runs completely offline (`"simulated": true`) with no claims about real-world model accuracy.
+
+### Exact Invocation
+
+```bash
+python3 02-exploring-and-comparing-different-llms/applied-labs/r40-t058/example.py
+```
+
+Run the three-configuration comparison and unit tests:
+
+```bash
+python3 02-exploring-and-comparing-different-llms/applied-labs/r40-t058/example.py --compare
+python3 -m unittest discover -s 02-exploring-and-comparing-different-llms/applied-labs/r40-t058 -p "test_*.py" -v
+```
+
+### Default Fixture
+
+```json
+{
+  "prompt": "one two three four",
+  "budget": 3
+}
+```
+
+### Expected Output
+
+```json
+{
+  "status": "ok",
+  "simulated": true,
+  "tokenizer_mode": "whitespace_teaching_approximation",
+  "tokenizer_disclaimer": "Teaching approximation only (whitespace split), not the model's real tokenizer.",
+  "budget": 3,
+  "input_token_count": 4,
+  "retained_tokens": [
+    "one",
+    "two",
+    "three"
+  ],
+  "retained_count": 3,
+  "removed_count": 1,
+  "truncated": true,
+  "retention_ratio": 0.75
+}
+```
+
 ## Great Work, Continue Your Learning
 
 After completing this lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue leveling up your Generative AI knowledge!

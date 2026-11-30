@@ -1,0 +1,11 @@
+test_budget_3_retains_three_tokens_and_reports_one_removed (test_example.TokenBudgetTests.test_budget_3_retains_three_tokens_and_reports_one_removed) ... ok
+test_cli_fresh_process_normal_and_failure_exit_codes (test_example.TokenBudgetTests.test_cli_fresh_process_normal_and_failure_exit_codes) ... ok
+test_empty_input_retains_none (test_example.TokenBudgetTests.test_empty_input_retains_none) ... ok
+test_negative_budget_and_invalid_inputs_fail (test_example.TokenBudgetTests.test_negative_budget_and_invalid_inputs_fail) ... ok
+test_three_controlled_configurations_comparison (test_example.TokenBudgetTests.test_three_controlled_configurations_comparison) ... ok
+test_zero_budget_boundary_retains_none_and_reports_all_removed (test_example.TokenBudgetTests.test_zero_budget_boundary_retains_none_and_reports_all_removed) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.171s
+
+OK

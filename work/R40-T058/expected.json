@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "simulated": true,
+  "tokenizer_mode": "whitespace_teaching_approximation",
+  "tokenizer_disclaimer": "Teaching approximation only (whitespace split), not the model's real tokenizer.",
+  "budget": 3,
+  "input_token_count": 4,
+  "retained_tokens": [
+    "one",
+    "two",
+    "three"
+  ],
+  "retained_count": 3,
+  "removed_count": 1,
+  "truncated": true,
+  "retention_ratio": 0.75
+}
