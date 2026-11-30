@@ -1,0 +1,5 @@
+[
+  {"name": "normal", "facts": {"invoice_id": "INV-100", "supplier": "Northwind", "amount": 240.0}, "expected_decision": "standard_approval"},
+  {"name": "boundary", "facts": {"invoice_id": "INV-500", "supplier": "Contoso", "amount": 500.0}, "expected_decision": "manager_approval"},
+  {"name": "missing_information", "facts": {"invoice_id": null, "supplier": "Fabrikam", "amount": 80.0}, "expected_decision": "hold_for_correction"}
+]

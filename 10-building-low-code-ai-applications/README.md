@@ -252,6 +252,10 @@ To build a workflow that will help the finance team process invoices using the I
 
 > **Your homework**: The flow you just built is a good start, now you need to think of how you can build an automation that will enable our finance team to send an email to the supplier to update them with the current status of their invoice. Your hint: the flow must run when the status of the invoice changes.
 
+### Local invoice-flow state trace
+
+The [R40-T034 applied example](./applied-labs/r40-t034/README.md) records the intermediate state of a small invoice workflow from intake through extraction, validation, and routing. It uses a local fixture to illustrate how a flow can send complete records for approval and hold missing information for correction. Its extraction step, threshold, and approval routes are teaching choices, not Power Platform behavior or defaults.
+
 ## Use a Text Generation AI Model in Power Automate
 
 The Create Text with GPT AI Model in AI Builder enables you to generate text based on a prompt and is powered by the Microsoft Azure OpenAI Service. With this capability, you can incorporate GPT (Generative Pre-Trained Transformer) technology into your apps and flows to build a variety of automated flows and insightful applications.
