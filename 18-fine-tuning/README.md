@@ -110,6 +110,29 @@ Fine-tunable models include OpenAI `gpt-4o-mini`, `gpt-4o`, `gpt-4.1`, `gpt-4.1-
 - **Iterate with continuous fine-tuning.** You can fine-tune an already fine-tuned model on new data (supported for OpenAI models).
 - **Mind hosting costs.** A deployed custom model bills hourly, and an inactive deployment is removed after 15 days - clean up what you don't need.
 
+## Applied Lab: Count a Trainable Parameter Budget
+
+The local [trainable-parameter accounting worked example](./applied-labs/r40-t047/README.md?WT.mc_id=academic-105485-koreyst) connects fine-tuning choices to a small named-parameter manifest. With `encoder.weight: 100` and `head.weight: 20`, freezing the `encoder.` prefix gives 120 total parameters and 20 trainable parameters; a requested `decoder.` prefix with no match is reported. This is bookkeeping simulation only: it does not load or train a model, implement LoRA, or represent provider configuration.
+
+From the repository root, run `python3 18-fine-tuning/applied-labs/r40-t047/example.py` with Python 3.9 or later. The example uses only the standard library and its local fixture. It prints:
+
+```json
+{
+  "total_parameters": 120,
+  "trainable_parameters": 20,
+  "freeze_prefixes": [
+    "encoder.",
+    "decoder."
+  ],
+  "matched_freeze_prefixes": [
+    "encoder."
+  ],
+  "unmatched_freeze_prefixes": [
+    "decoder."
+  ]
+}
+```
+
 Work through the end-to-end walkthrough in [Customize a model with fine-tuning](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning?WT.mc_id=academic-105485-koreyst), and see the guides for [DPO](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/fine-tuning-direct-preference-optimization?WT.mc_id=academic-105485-koreyst) and [RFT](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=academic-105485-koreyst) when you're ready for the other techniques.
 
 ## Fine-Tuning In Action

@@ -112,6 +112,14 @@ Building an operational practice around your AI applications is the final stage.
 
 While the work of developing Responsible AI solutions may seem like a lot, it is work well worth the effort. As the area of Generative AI grows, more tooling to help developers efficiently integrate responsibility into their workflows will mature. For example, the [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) can help detect harmful content and images via an API request.
 
+## Applied Lab: Allowlisted Action Policy
+
+The local [allowlisted action policy example](./applied-labs/r40-t049/README.md?WT.mc_id=academic-105485-koreyst) shows a tool allowlist and required-argument schema checked before a stub executor. A valid `read` is allowed; `delete` and a `read` missing `path` are rejected, leaving one recorded stub call. This is an in-memory policy simulation, not a real agent or security boundary.
+
+From the repository root, run `python3 03-using-generative-ai-responsibly/applied-labs/r40-t049/example.py` with Python 3.9 or later. It uses only the standard library and local fixtures.
+
+On the three-action fixture, the full allowlist-plus-schema policy matches all three expected decisions. The allowlist-only and schema-only variants each match two of three and record one extra stub call; these fixture counts compare policy configurations, not model accuracy.
+
 ## Knowledge check
 
 What are some things you need to care about to ensure responsible AI usage?

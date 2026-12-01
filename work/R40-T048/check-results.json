@@ -1,0 +1,278 @@
+{
+  "created_at_utc": "2026-12-01T06:52:34.105420+00:00",
+  "tool_versions": {
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "records": [
+    {
+      "name": "unittest_discovery",
+      "input": {
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "19-slm/applied-labs/r40-t048",
+          "-p",
+          "test_*.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "minimum_test_count": 1
+      },
+      "actual": {
+        "returncode": 0,
+        "test_count": 9,
+        "stdout": "",
+        "stderr": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.000s\n\nOK"
+      }
+    },
+    {
+      "name": "normal_budget_three",
+      "input": {
+        "prompt": "one two three four",
+        "budget": 3,
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "19-slm/applied-labs/r40-t048/example.py",
+          "--prompt",
+          "one two three four",
+          "--budget",
+          "3"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "report": {
+          "budget": 3,
+          "retained_tokens": [
+            "one",
+            "two",
+            "three"
+          ],
+          "removed_token_count": 1,
+          "truncated": true,
+          "tokenizer": "Whitespace splitting (teaching approximation; not the model's real tokenizer)",
+          "states": [
+            {
+              "step": "tokenize",
+              "tokens": [
+                "one",
+                "two",
+                "three",
+                "four"
+              ],
+              "token_count": 4
+            },
+            {
+              "step": "apply_budget",
+              "budget": 3,
+              "retained_tokens": [
+                "one",
+                "two",
+                "three"
+              ],
+              "removed_tokens": [
+                "four"
+              ],
+              "removed_token_count": 1
+            },
+            {
+              "step": "report",
+              "truncated": true
+            }
+          ]
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "report": {
+          "budget": 3,
+          "retained_tokens": [
+            "one",
+            "two",
+            "three"
+          ],
+          "removed_token_count": 1,
+          "truncated": true,
+          "tokenizer": "Whitespace splitting (teaching approximation; not the model's real tokenizer)",
+          "states": [
+            {
+              "step": "tokenize",
+              "tokens": [
+                "one",
+                "two",
+                "three",
+                "four"
+              ],
+              "token_count": 4
+            },
+            {
+              "step": "apply_budget",
+              "budget": 3,
+              "retained_tokens": [
+                "one",
+                "two",
+                "three"
+              ],
+              "removed_tokens": [
+                "four"
+              ],
+              "removed_token_count": 1
+            },
+            {
+              "step": "report",
+              "truncated": true
+            }
+          ]
+        },
+        "stdout": "{\n  \"budget\": 3,\n  \"retained_tokens\": [\n    \"one\",\n    \"two\",\n    \"three\"\n  ],\n  \"removed_token_count\": 1,\n  \"truncated\": true,\n  \"tokenizer\": \"Whitespace splitting (teaching approximation; not the model's real tokenizer)\",\n  \"states\": [\n    {\n      \"step\": \"tokenize\",\n      \"tokens\": [\n        \"one\",\n        \"two\",\n        \"three\",\n        \"four\"\n      ],\n      \"token_count\": 4\n    },\n    {\n      \"step\": \"apply_budget\",\n      \"budget\": 3,\n      \"retained_tokens\": [\n        \"one\",\n        \"two\",\n        \"three\"\n      ],\n      \"removed_tokens\": [\n        \"four\"\n      ],\n      \"removed_token_count\": 1\n    },\n    {\n      \"step\": \"report\",\n      \"truncated\": true\n    }\n  ]\n}",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "empty_prompt_boundary",
+      "input": {
+        "prompt": "",
+        "budget": 3,
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "19-slm/applied-labs/r40-t048/example.py",
+          "--prompt",
+          "",
+          "--budget",
+          "3"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "report": {
+          "budget": 3,
+          "retained_tokens": [],
+          "removed_token_count": 0,
+          "truncated": false,
+          "tokenizer": "Whitespace splitting (teaching approximation; not the model's real tokenizer)",
+          "states": [
+            {
+              "step": "tokenize",
+              "tokens": [],
+              "token_count": 0
+            },
+            {
+              "step": "apply_budget",
+              "budget": 3,
+              "retained_tokens": [],
+              "removed_tokens": [],
+              "removed_token_count": 0
+            },
+            {
+              "step": "report",
+              "truncated": false
+            }
+          ]
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "report": {
+          "budget": 3,
+          "retained_tokens": [],
+          "removed_token_count": 0,
+          "truncated": false,
+          "tokenizer": "Whitespace splitting (teaching approximation; not the model's real tokenizer)",
+          "states": [
+            {
+              "step": "tokenize",
+              "tokens": [],
+              "token_count": 0
+            },
+            {
+              "step": "apply_budget",
+              "budget": 3,
+              "retained_tokens": [],
+              "removed_tokens": [],
+              "removed_token_count": 0
+            },
+            {
+              "step": "report",
+              "truncated": false
+            }
+          ]
+        },
+        "stdout": "{\n  \"budget\": 3,\n  \"retained_tokens\": [],\n  \"removed_token_count\": 0,\n  \"truncated\": false,\n  \"tokenizer\": \"Whitespace splitting (teaching approximation; not the model's real tokenizer)\",\n  \"states\": [\n    {\n      \"step\": \"tokenize\",\n      \"tokens\": [],\n      \"token_count\": 0\n    },\n    {\n      \"step\": \"apply_budget\",\n      \"budget\": 3,\n      \"retained_tokens\": [],\n      \"removed_tokens\": [],\n      \"removed_token_count\": 0\n    },\n    {\n      \"step\": \"report\",\n      \"truncated\": false\n    }\n  ]\n}",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "negative_budget_rejected",
+      "input": {
+        "prompt": "one",
+        "budget": -1,
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "19-slm/applied-labs/r40-t048/example.py",
+          "--prompt",
+          "one",
+          "--budget",
+          "-1"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "stderr_contains": "non-negative"
+      },
+      "actual": {
+        "returncode": 2,
+        "stdout": "",
+        "stderr": "usage: example.py [-h] --prompt PROMPT --budget BUDGET\nexample.py: error: budget must be non-negative"
+      }
+    },
+    {
+      "name": "deliberately_wrong_result_fails",
+      "input": {
+        "expected_removed_token_count": 1,
+        "deliberate_actual_removed_token_count": 0,
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "-c",
+          "import unittest\nclass DeliberatelyWrongResult(unittest.TestCase):\n    def test_removed_count(self):\n        expected = 1\n        actual = 0\n        self.assertEqual(expected, actual)\nunittest.main()\n"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "test_count": 1,
+        "stderr_contains": "FAILED (failures=1)"
+      },
+      "actual": {
+        "returncode": 1,
+        "test_count": 1,
+        "stdout": "",
+        "stderr": "F\n======================================================================\nFAIL: test_removed_count (__main__.DeliberatelyWrongResult.test_removed_count)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<string>\", line 6, in test_removed_count\n    self.assertEqual(expected, actual)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 0\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)"
+      }
+    },
+    {
+      "name": "lesson_documentation_matches_example",
+      "input": {
+        "lesson_readme": "19-slm/README.md",
+        "lab_readme": "19-slm/applied-labs/r40-t048/README.md"
+      },
+      "expected": {
+        "lab_report_matches_example": true,
+        "lesson_has_tracked_link": true,
+        "both_have_exact_invocation": true,
+        "both_name_python_prerequisite": true
+      },
+      "actual": {
+        "lab_report_matches_example": true,
+        "lesson_has_tracked_link": true,
+        "both_have_exact_invocation": true,
+        "both_name_python_prerequisite": true
+      }
+    }
+  ],
+  "failures": []
+}
