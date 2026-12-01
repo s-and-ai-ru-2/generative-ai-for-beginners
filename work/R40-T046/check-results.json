@@ -1,0 +1,195 @@
+{
+  "created_at_utc": "2026-11-30T19:46:03.982879+00:00",
+  "tool_versions": {
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "records": [
+    {
+      "name": "unit_test_discovery",
+      "input": {
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "19-slm/applied-labs/r40-t046",
+          "-p",
+          "test_*.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "minimum_test_count": 1
+      },
+      "actual": {
+        "returncode": 0,
+        "test_count": 8,
+        "stdout": "",
+        "stderr": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK"
+      }
+    },
+    {
+      "name": "normal_budget_three",
+      "input": {
+        "prompt": "one two three four",
+        "budget": 3,
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "/Users/gourivarshney/Documents/ChatGPT/generative-ai-for-beginners/19-slm/applied-labs/r40-t046/example.py",
+          "--budget",
+          "3",
+          "--prompt",
+          "one two three four"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "report": {
+          "budget": 3,
+          "retained_tokens": [
+            "one",
+            "two",
+            "three"
+          ],
+          "removed_token_count": 1,
+          "truncated": true,
+          "tokenizer": "Whitespace splitting (teaching approximation; not the model's real tokenizer)"
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "report": {
+          "budget": 3,
+          "retained_tokens": [
+            "one",
+            "two",
+            "three"
+          ],
+          "removed_token_count": 1,
+          "truncated": true,
+          "tokenizer": "Whitespace splitting (teaching approximation; not the model's real tokenizer)"
+        },
+        "stdout": "{\n  \"budget\": 3,\n  \"retained_tokens\": [\n    \"one\",\n    \"two\",\n    \"three\"\n  ],\n  \"removed_token_count\": 1,\n  \"truncated\": true,\n  \"tokenizer\": \"Whitespace splitting (teaching approximation; not the model's real tokenizer)\"\n}",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "empty_prompt",
+      "input": {
+        "prompt": "",
+        "budget": 3,
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "/Users/gourivarshney/Documents/ChatGPT/generative-ai-for-beginners/19-slm/applied-labs/r40-t046/example.py",
+          "--budget",
+          "3",
+          "--prompt",
+          ""
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "report": {
+          "budget": 3,
+          "retained_tokens": [],
+          "removed_token_count": 0,
+          "truncated": false,
+          "tokenizer": "Whitespace splitting (teaching approximation; not the model's real tokenizer)"
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "report": {
+          "budget": 3,
+          "retained_tokens": [],
+          "removed_token_count": 0,
+          "truncated": false,
+          "tokenizer": "Whitespace splitting (teaching approximation; not the model's real tokenizer)"
+        },
+        "stdout": "{\n  \"budget\": 3,\n  \"retained_tokens\": [],\n  \"removed_token_count\": 0,\n  \"truncated\": false,\n  \"tokenizer\": \"Whitespace splitting (teaching approximation; not the model's real tokenizer)\"\n}",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "zero_budget_boundary",
+      "input": {
+        "prompt": "one two",
+        "budget": 0,
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "/Users/gourivarshney/Documents/ChatGPT/generative-ai-for-beginners/19-slm/applied-labs/r40-t046/example.py",
+          "--budget",
+          "0",
+          "--prompt",
+          "one two"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "report": {
+          "budget": 0,
+          "retained_tokens": [],
+          "removed_token_count": 2,
+          "truncated": true,
+          "tokenizer": "Whitespace splitting (teaching approximation; not the model's real tokenizer)"
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "report": {
+          "budget": 0,
+          "retained_tokens": [],
+          "removed_token_count": 2,
+          "truncated": true,
+          "tokenizer": "Whitespace splitting (teaching approximation; not the model's real tokenizer)"
+        },
+        "stdout": "{\n  \"budget\": 0,\n  \"retained_tokens\": [],\n  \"removed_token_count\": 2,\n  \"truncated\": true,\n  \"tokenizer\": \"Whitespace splitting (teaching approximation; not the model's real tokenizer)\"\n}",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "negative_budget_rejected",
+      "input": {
+        "prompt": "one",
+        "budget": -1,
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "/Users/gourivarshney/Documents/ChatGPT/generative-ai-for-beginners/19-slm/applied-labs/r40-t046/example.py",
+          "--budget",
+          "-1",
+          "--prompt",
+          "one"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "stderr_contains": "non-negative"
+      },
+      "actual": {
+        "returncode": 2,
+        "stdout": "",
+        "stderr": "usage: example.py [-h] --prompt PROMPT --budget BUDGET\nexample.py: error: budget must be non-negative"
+      }
+    },
+    {
+      "name": "deliberately_wrong_result_fails_assertion",
+      "input": {
+        "expected_removed_token_count": 1,
+        "deliberate_actual_removed_token_count": 0
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "test_count": 1,
+        "stderr_contains": "FAILED (failures=1)"
+      },
+      "actual": {
+        "returncode": 1,
+        "stderr": "F\n======================================================================\nFAIL: test_removed_token_count (__main__.DeliberateWrongResult.test_removed_token_count)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<string>\", line 7, in test_removed_token_count\n    self.assertEqual(expected, actual)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: {'removed_token_count': 1} != {'removed_token_count': 0}\n- {'removed_token_count': 1}\n?                         ^\n\n+ {'removed_token_count': 0}\n?                         ^\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)"
+      }
+    }
+  ],
+  "failures": []
+}

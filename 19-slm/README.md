@@ -171,6 +171,12 @@ NIM is part of NVIDIA AI Enterprise, which aims to simplify the deployment and o
 - Demo: Using NVIDIA NIM to call Phi-3.5-Vision-API  [[Click this link](./python/Phi-3-Vision-Nividia-NIM.ipynb?WT.mc_id=academic-105485-koreyst)]
 
 
+## Local Token-Budget Preflight (Teaching Fixture)
+
+A small local fixture demonstrates checking a prompt against a configured token budget and reporting the retained whitespace tokens and the number removed. Its whitespace tokenizer is a teaching approximation, not the model's real tokenizer. It simulates preflight bookkeeping only: it loads no model and makes no claim about model hardware requirements, cloud behavior, or trained-model performance.
+
+See the [token-budget preflight example](./applied-labs/r40-t046/README.md?WT_mc_id=academic-105485-koreyst) for the invocation, fixtures, expected output, and limitations.
+
 ### Running Phi-3/3.5 Locally
 Inference in relation to Phi-3, or any language model like GPT-3, refers to the process of generating responses or predictions based on the input it receives. When you provide a prompt or question to Phi-3, it uses its trained neural network to infer the most likely and relevant response by analyzing patterns and relationships in the data it was trained on.
 
