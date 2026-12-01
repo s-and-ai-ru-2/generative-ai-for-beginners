@@ -1,0 +1,256 @@
+{
+  "created_at_utc": "2026-12-01T06:23:34.894520+00:00",
+  "tool_versions": {
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "unittest": "standard library (Python 3.14)"
+  },
+  "records": [
+    {
+      "name": "unittest_discovery",
+      "input": {
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "18-fine-tuning/applied-labs/r40-t047",
+          "-p",
+          "test_*.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "minimum_test_count": 1
+      },
+      "actual": {
+        "returncode": 0,
+        "test_count": 10,
+        "stdout": "",
+        "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK"
+      }
+    },
+    {
+      "name": "normal_worked_example",
+      "input": {
+        "manifest": [
+          [
+            "encoder.weight",
+            100
+          ],
+          [
+            "head.weight",
+            20
+          ]
+        ],
+        "freeze_prefixes": [
+          "encoder.",
+          "decoder."
+        ],
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "18-fine-tuning/applied-labs/r40-t047/example.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "report": {
+          "total_parameters": 120,
+          "trainable_parameters": 20,
+          "freeze_prefixes": [
+            "encoder.",
+            "decoder."
+          ],
+          "matched_freeze_prefixes": [
+            "encoder."
+          ],
+          "unmatched_freeze_prefixes": [
+            "decoder."
+          ]
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "report": {
+          "total_parameters": 120,
+          "trainable_parameters": 20,
+          "freeze_prefixes": [
+            "encoder.",
+            "decoder."
+          ],
+          "matched_freeze_prefixes": [
+            "encoder."
+          ],
+          "unmatched_freeze_prefixes": [
+            "decoder."
+          ]
+        },
+        "stdout": "{\n  \"total_parameters\": 120,\n  \"trainable_parameters\": 20,\n  \"freeze_prefixes\": [\n    \"encoder.\",\n    \"decoder.\"\n  ],\n  \"matched_freeze_prefixes\": [\n    \"encoder.\"\n  ],\n  \"unmatched_freeze_prefixes\": [\n    \"decoder.\"\n  ]\n}",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "lesson_documentation_matches_example",
+      "input": {
+        "lesson_readme": "18-fine-tuning/README.md",
+        "lab_readme": "18-fine-tuning/applied-labs/r40-t047/README.md"
+      },
+      "expected": {
+        "lesson_report": {
+          "total_parameters": 120,
+          "trainable_parameters": 20,
+          "freeze_prefixes": [
+            "encoder.",
+            "decoder."
+          ],
+          "matched_freeze_prefixes": [
+            "encoder."
+          ],
+          "unmatched_freeze_prefixes": [
+            "decoder."
+          ]
+        },
+        "lab_report": {
+          "total_parameters": 120,
+          "trainable_parameters": 20,
+          "freeze_prefixes": [
+            "encoder.",
+            "decoder."
+          ],
+          "matched_freeze_prefixes": [
+            "encoder."
+          ],
+          "unmatched_freeze_prefixes": [
+            "decoder."
+          ]
+        },
+        "has_tracked_lesson_link": true,
+        "has_exact_invocation": true,
+        "states_standard_library_prerequisite": true
+      },
+      "actual": {
+        "lesson_report": {
+          "total_parameters": 120,
+          "trainable_parameters": 20,
+          "freeze_prefixes": [
+            "encoder.",
+            "decoder."
+          ],
+          "matched_freeze_prefixes": [
+            "encoder."
+          ],
+          "unmatched_freeze_prefixes": [
+            "decoder."
+          ]
+        },
+        "lab_report": {
+          "total_parameters": 120,
+          "trainable_parameters": 20,
+          "freeze_prefixes": [
+            "encoder.",
+            "decoder."
+          ],
+          "matched_freeze_prefixes": [
+            "encoder."
+          ],
+          "unmatched_freeze_prefixes": [
+            "decoder."
+          ]
+        },
+        "has_tracked_lesson_link": true,
+        "has_exact_invocation": true,
+        "states_standard_library_prerequisite": true
+      }
+    },
+    {
+      "name": "empty_manifest_boundary",
+      "input": {
+        "manifest": [],
+        "freeze_prefixes": [],
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "-c",
+          "import json, runpy\nmodule = runpy.run_path('18-fine-tuning/applied-labs/r40-t047/example.py')\nreport = module['account_parameters']([], [])\nprint(json.dumps({\n  'total_parameters': report.total_parameters,\n  'trainable_parameters': report.trainable_parameters,\n  'freeze_prefixes': list(report.freeze_prefixes),\n  'matched_freeze_prefixes': list(report.matched_freeze_prefixes),\n  'unmatched_freeze_prefixes': list(report.unmatched_freeze_prefixes),\n}))\n"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "report": {
+          "total_parameters": 0,
+          "trainable_parameters": 0,
+          "freeze_prefixes": [],
+          "matched_freeze_prefixes": [],
+          "unmatched_freeze_prefixes": []
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "report": {
+          "total_parameters": 0,
+          "trainable_parameters": 0,
+          "freeze_prefixes": [],
+          "matched_freeze_prefixes": [],
+          "unmatched_freeze_prefixes": []
+        },
+        "stdout": "{\"total_parameters\": 0, \"trainable_parameters\": 0, \"freeze_prefixes\": [], \"matched_freeze_prefixes\": [], \"unmatched_freeze_prefixes\": []}",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "negative_count_rejected",
+      "input": {
+        "manifest": [
+          [
+            "head.weight",
+            -1
+          ]
+        ],
+        "freeze_prefixes": [],
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "-c",
+          "import runpy\nmodule = runpy.run_path('18-fine-tuning/applied-labs/r40-t047/example.py')\nmodule['account_parameters']([('head.weight', -1)], [])\n"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "stderr_contains": "non-negative"
+      },
+      "actual": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n    module['account_parameters']([('head.weight', -1)], [])\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"18-fine-tuning/applied-labs/r40-t047/example.py\", line 56, in account_parameters\n    raise ValueError(f\"parameter count for {name!r} must be non-negative\")\nValueError: parameter count for 'head.weight' must be non-negative"
+      }
+    },
+    {
+      "name": "deliberately_wrong_result_fails",
+      "input": {
+        "expected": {
+          "total_parameters": 120
+        },
+        "deliberate_actual": {
+          "total_parameters": 119
+        },
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "-c",
+          "import unittest\nclass DeliberatelyWrongResult(unittest.TestCase):\n    def test_parameter_total_mismatch_fails(self):\n        expected = {'total_parameters': 120}\n        actual = {'total_parameters': 119}\n        self.assertEqual(expected, actual)\nunittest.main()\n"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "test_count": 1,
+        "stderr_contains": "FAILED (failures=1)"
+      },
+      "actual": {
+        "returncode": 1,
+        "test_count": 1,
+        "stdout": "",
+        "stderr": "F\n======================================================================\nFAIL: test_parameter_total_mismatch_fails (__main__.DeliberatelyWrongResult.test_parameter_total_mismatch_fails)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<string>\", line 6, in test_parameter_total_mismatch_fails\n    self.assertEqual(expected, actual)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: {'total_parameters': 120} != {'total_parameters': 119}\n- {'total_parameters': 120}\n?                       ^^\n\n+ {'total_parameters': 119}\n?                       ^^\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)"
+      }
+    }
+  ],
+  "failures": []
+}
