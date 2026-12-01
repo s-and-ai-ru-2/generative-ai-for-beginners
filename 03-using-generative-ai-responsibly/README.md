@@ -126,6 +126,12 @@ A: 2 and 3 are correct. Responsible AI helps you consider how to mitigate harmfu
 
 Read up on [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/overview?WT.mc_id=academic-105485-koreyst) and see what you can adopt for your usage.
 
+## Applied Lab: Allowlisted Action Policy
+
+The local [allowlisted action policy example](./applied-labs/r40-t042/README.md?WT.mc_id=academic-105485-koreyst) illustrates pre-execution policy enforcement, validation order, and refusal traces using an in-memory `StubExecutor`. This is a local policy-gate simulation only; no real files are opened and no external content-safety API is called.
+
+Prerequisite: Python 3.9 or later (standard library only). From the repository root, run `python3 03-using-generative-ai-responsibly/applied-labs/r40-t042/example.py` on the four-case fixture (`read` with `"a.txt"`, `read` with whitespace `" "`, unknown `"delete"`, and `read` missing `"path"`): only `read` with `"a.txt"` executes (`allowed_count: 1`, `rejected_count: 3`, `stub_executed_count: 1`).
+
 ## Great Work, Continue Your Learning
 
 After completing this lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue leveling up your Generative AI knowledge!

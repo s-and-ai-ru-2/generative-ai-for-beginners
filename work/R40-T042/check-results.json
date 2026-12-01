@@ -1,0 +1,276 @@
+{
+  "task_id": "R40-T042",
+  "created_at_utc": "2026-12-01T11:46:27.824666+00:00",
+  "tool_versions": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "records": [
+    {
+      "name": "unittest_discovery",
+      "input": {
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "03-using-generative-ai-responsibly/applied-labs/r40-t042",
+          "-p",
+          "test_*.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "minimum_test_count": 1
+      },
+      "actual": {
+        "returncode": 0,
+        "test_count": 4,
+        "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+      }
+    },
+    {
+      "name": "default_fixture_policy_gate",
+      "input": {
+        "fixture": "DEFAULT_FIXTURE",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/03-using-generative-ai-responsibly/applied-labs/r40-t042/example.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "report": {
+          "simulation_mode": "Local policy-gate simulation with an in-memory stub executor (no filesystem reads, model calls, or external content-safety service)",
+          "allowed_tools": [
+            "read"
+          ],
+          "decisions": [
+            {
+              "case": "smallest_valid",
+              "tool": "read",
+              "args": {
+                "path": "a.txt"
+              },
+              "allowed": true,
+              "stage": "approved",
+              "reason": "valid_relative_path",
+              "detail": "passed all allowlist, schema, and path-boundary checks",
+              "executed": true,
+              "stub_output": "SIMULATED_READ:a.txt"
+            },
+            {
+              "case": "boundary_blank_path",
+              "tool": "read",
+              "args": {
+                "path": " "
+              },
+              "allowed": false,
+              "stage": "argument_boundary_check",
+              "reason": "empty_path_boundary",
+              "detail": "path key is present, but stripped length is 0 (minimum valid boundary is >= 1 non-whitespace character)",
+              "executed": false,
+              "stub_output": null
+            },
+            {
+              "case": "invalid_unknown_tool",
+              "tool": "delete",
+              "args": {
+                "path": "a.txt"
+              },
+              "allowed": false,
+              "stage": "allowlist_check",
+              "reason": "tool_not_allowlisted",
+              "detail": "tool 'delete' is not in allowlist ['read']",
+              "executed": false,
+              "stub_output": null
+            },
+            {
+              "case": "invalid_missing_argument",
+              "tool": "read",
+              "args": {},
+              "allowed": false,
+              "stage": "required_args_check",
+              "reason": "missing_required_argument",
+              "detail": "missing required argument(s): path",
+              "executed": false,
+              "stub_output": null
+            }
+          ],
+          "allowed_count": 1,
+          "rejected_count": 3,
+          "stub_executed_count": 1,
+          "stub_calls": [
+            {
+              "tool": "read",
+              "args": {
+                "path": "a.txt"
+              }
+            }
+          ]
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "report": {
+          "simulation_mode": "Local policy-gate simulation with an in-memory stub executor (no filesystem reads, model calls, or external content-safety service)",
+          "allowed_tools": [
+            "read"
+          ],
+          "decisions": [
+            {
+              "case": "smallest_valid",
+              "tool": "read",
+              "args": {
+                "path": "a.txt"
+              },
+              "allowed": true,
+              "stage": "approved",
+              "reason": "valid_relative_path",
+              "detail": "passed all allowlist, schema, and path-boundary checks",
+              "executed": true,
+              "stub_output": "SIMULATED_READ:a.txt"
+            },
+            {
+              "case": "boundary_blank_path",
+              "tool": "read",
+              "args": {
+                "path": " "
+              },
+              "allowed": false,
+              "stage": "argument_boundary_check",
+              "reason": "empty_path_boundary",
+              "detail": "path key is present, but stripped length is 0 (minimum valid boundary is >= 1 non-whitespace character)",
+              "executed": false,
+              "stub_output": null
+            },
+            {
+              "case": "invalid_unknown_tool",
+              "tool": "delete",
+              "args": {
+                "path": "a.txt"
+              },
+              "allowed": false,
+              "stage": "allowlist_check",
+              "reason": "tool_not_allowlisted",
+              "detail": "tool 'delete' is not in allowlist ['read']",
+              "executed": false,
+              "stub_output": null
+            },
+            {
+              "case": "invalid_missing_argument",
+              "tool": "read",
+              "args": {},
+              "allowed": false,
+              "stage": "required_args_check",
+              "reason": "missing_required_argument",
+              "detail": "missing required argument(s): path",
+              "executed": false,
+              "stub_output": null
+            }
+          ],
+          "allowed_count": 1,
+          "rejected_count": 3,
+          "stub_executed_count": 1,
+          "stub_calls": [
+            {
+              "tool": "read",
+              "args": {
+                "path": "a.txt"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "boundary_blank_path_rejected_nonzero",
+      "input": {
+        "action_json": "{\"tool\": \"read\", \"args\": {\"path\": \" \"}}",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/03-using-generative-ai-responsibly/applied-labs/r40-t042/example.py",
+          "--action-json",
+          "{\"tool\": \"read\", \"args\": {\"path\": \" \"}}",
+          "--fail-on-reject"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "reason": "empty_path_boundary",
+        "stub_executed_count": 0
+      },
+      "actual": {
+        "returncode": 1,
+        "reason": "empty_path_boundary",
+        "stub_executed_count": 0
+      }
+    },
+    {
+      "name": "failure_unknown_delete_tool_rejected",
+      "input": {
+        "action_json": "{\"tool\": \"delete\", \"args\": {\"path\": \"a.txt\"}}",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/03-using-generative-ai-responsibly/applied-labs/r40-t042/example.py",
+          "--action-json",
+          "{\"tool\": \"delete\", \"args\": {\"path\": \"a.txt\"}}",
+          "--fail-on-reject"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "reason": "tool_not_allowlisted",
+        "stub_executed_count": 0
+      },
+      "actual": {
+        "returncode": 1,
+        "reason": "tool_not_allowlisted",
+        "stub_executed_count": 0
+      }
+    },
+    {
+      "name": "deliberate_wrong_result_fails",
+      "input": {
+        "deliberate_assertion": "delete allowed == True",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "-c",
+          "import sys, unittest\nsys.path.insert(0, '03-using-generative-ai-responsibly/applied-labs/r40-t042')\nfrom example import evaluate_and_execute\nclass DeliberateWrongCheck(unittest.TestCase):\n    def test_delete_rejected(self):\n        res = evaluate_and_execute([{'tool': 'delete', 'args': {'path': 'a.txt'}}])\n        self.assertTrue(res['decisions'][0]['allowed'])\nunittest.main()\n"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "test_count": 1,
+        "stderr_contains": "FAILED (failures=1)"
+      },
+      "actual": {
+        "returncode": 1,
+        "test_count": 1,
+        "stderr": "F\n======================================================================\nFAIL: test_delete_rejected (__main__.DeliberateWrongCheck)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<string>\", line 7, in test_delete_rejected\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)"
+      }
+    },
+    {
+      "name": "lesson_documentation_parity",
+      "input": {
+        "lesson_readme": "03-using-generative-ai-responsibly/README.md",
+        "lab_readme": "03-using-generative-ai-responsibly/applied-labs/r40-t042/README.md"
+      },
+      "expected": {
+        "lesson_has_tracked_link": true,
+        "both_have_exact_invocation": true,
+        "both_name_python_prerequisite": true,
+        "lab_json_matches_example": true
+      },
+      "actual": {
+        "lesson_has_tracked_link": true,
+        "both_have_exact_invocation": true,
+        "both_name_python_prerequisite": true,
+        "lab_json_matches_example": true
+      }
+    }
+  ],
+  "failures": []
+}
