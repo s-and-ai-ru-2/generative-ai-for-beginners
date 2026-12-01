@@ -156,6 +156,29 @@ When you run the notebook, you'll be prompted to enter a query. The input box wi
 
 ![Input box for the user to input a query](./images/notebook-search.png?WT.mc_id=academic-105485-koreyst)
 
+## Applied Lab: Ranking, Thresholds and Ties
+
+Every search application, whether it uses embeddings or not, has to decide how to score results, which scores are good enough, how to order equal scores, and how to show where each result came from. The [R40-T038 applied lab](./applied-labs/r40-t038/README.md) is a small **simulation** that isolates those decisions. It uses token overlap instead of embeddings and needs no Azure account.
+
+```bash
+python3 08-building-search-applications/applied-labs/r40-t038/example.py
+```
+
+Expected output:
+
+```text
+corpus: doc-2='red berry', doc-1='red apple', doc-3='blue sky'
+scores for 'red': doc-2=1 doc-1=1 doc-3=0
+search('red', min_score=1):
+  1. doc-1 score=1
+  2. doc-2 score=1
+  omitted: doc-3
+search('red apple', min_score=2): [{'id': 'doc-1', 'score': 2}]
+search('red', min_score=2): []
+```
+
+Run the tests with `python3 -m unittest discover -s 08-building-search-applications/applied-labs/r40-t038 -p "test_*.py"`. Only Python 3 is required.
+
 ## Great Work! Continue Your Learning
 
 After completing this lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue leveling up your Generative AI knowledge!

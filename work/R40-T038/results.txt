@@ -1,0 +1,32 @@
+== unittest (real code) ==
+exit=0 tests=13
+OK
+
+== expected CLI output ==
+corpus: doc-2='red berry', doc-1='red apple', doc-3='blue sky'
+scores for 'red': doc-2=1 doc-1=1 doc-3=0
+search('red', min_score=1):
+  1. doc-1 score=1
+  2. doc-2 score=1
+  omitted: doc-3
+search('red apple', min_score=2): [{'id': 'doc-1', 'score': 2}]
+search('red', min_score=2): []
+
+== actual CLI output ==
+corpus: doc-2='red berry', doc-1='red apple', doc-3='blue sky'
+scores for 'red': doc-2=1 doc-1=1 doc-3=0
+search('red', min_score=1):
+  1. doc-1 score=1
+  2. doc-2 score=1
+  omitted: doc-3
+search('red apple', min_score=2): [{'id': 'doc-1', 'score': 2}]
+search('red', min_score=2): []
+
+== unittest (deliberate wrong change: tie-break by id removed, so ties follow corpus order) ==
+exit=1 tests=13
+FAILED (failures=6, errors=1)
+
+== tools ==
+Python 3.13.18 (standard library only)
+
+RESULT: PASS
