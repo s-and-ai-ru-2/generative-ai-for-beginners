@@ -586,6 +586,31 @@ Here are some good practices to consider:
 - **Use templates**. Often, you will want to enrich your prompts with data from your company. Use templates to do this. Templates can have variables that you replace with actual data.
 - **Spell correctly**. LLMs might provide you with a correct response, but if you spell correctly, you will get a better response.
 
+## Applied Lab: Comparing Template Renderers
+
+The good practice above says to **use templates**. The [R40-T039 applied lab](./applied-labs/r40-t039/README.md) is a small, local experiment (no model or API call) that fills the same template three ways and measures each one against the same contract: required fields, no unknown fields, and literal braces in user data. The stricter renderer catches every mistake, at the cost of rejecting more inputs. Templating alone does not prevent prompt injection.
+
+```bash
+python3 05-advanced-prompts/applied-labs/r40-t039/example.py
+```
+
+Expected output:
+
+```text
+template: You are a tutor. Explain {topic} to {name} in two sentences.
+case                     | A naive_replace | B format_map | C validated
+normal                   | ok              | ok           | ok
+missing topic            | WRONG           | ok           | ok
+unknown key              | WRONG           | WRONG        | ok
+braces naming a field    | WRONG           | ok           | ok
+braces naming no field   | ok              | ok           | ok
+A naive_replace: correct=2/5 rejected=0 silent_wrong=3
+B format_map: correct=4/5 rejected=1 silent_wrong=1
+C validated: correct=5/5 rejected=2 silent_wrong=0
+```
+
+Run the tests with `python3 -m unittest discover -s 05-advanced-prompts/applied-labs/r40-t039 -p "test_*.py"`. Only Python 3 is required.
+
 ## Assignment
 
 Here's code in Python showing how to build a simple API using Flask:

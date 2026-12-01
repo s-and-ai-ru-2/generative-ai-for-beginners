@@ -1,0 +1,36 @@
+== unittest (real code) ==
+exit=0 tests=13
+OK
+
+== expected CLI output ==
+template: You are a tutor. Explain {topic} to {name} in two sentences.
+case                     | A naive_replace | B format_map | C validated
+normal                   | ok              | ok           | ok
+missing topic            | WRONG           | ok           | ok
+unknown key              | WRONG           | WRONG        | ok
+braces naming a field    | WRONG           | ok           | ok
+braces naming no field   | ok              | ok           | ok
+A naive_replace: correct=2/5 rejected=0 silent_wrong=3
+B format_map: correct=4/5 rejected=1 silent_wrong=1
+C validated: correct=5/5 rejected=2 silent_wrong=0
+
+== actual CLI output ==
+template: You are a tutor. Explain {topic} to {name} in two sentences.
+case                     | A naive_replace | B format_map | C validated
+normal                   | ok              | ok           | ok
+missing topic            | WRONG           | ok           | ok
+unknown key              | WRONG           | WRONG        | ok
+braces naming a field    | WRONG           | ok           | ok
+braces naming no field   | ok              | ok           | ok
+A naive_replace: correct=2/5 rejected=0 silent_wrong=3
+B format_map: correct=4/5 rejected=1 silent_wrong=1
+C validated: correct=5/5 rejected=2 silent_wrong=0
+
+== unittest (deliberate wrong change: validated renderer stops rejecting unknown keys) ==
+exit=1 tests=13
+FAILED (failures=4)
+
+== tools ==
+Python 3.13.18 (standard library only)
+
+RESULT: PASS
