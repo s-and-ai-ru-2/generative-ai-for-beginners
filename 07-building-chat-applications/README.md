@@ -178,6 +178,12 @@ Microsoft's approach to Responsible AI has identified six principles that should
 
 See [assignment](./python?WT.mc_id=academic-105485-koreyst). It will take you through a series of exercises from running your first chat prompts, to classifying and summarizing text and more. Notice that the assignments are available in different programming languages!
 
+## Applied Lab: Chat-View Streaming State, Failure, and Recovery
+
+The local [chat-view state machine example](./applied-labs/r40-t045/README.md?WT.mc_id=academic-105485-koreyst) models `pending`, `streaming`, `complete`, and `error` transitions under a stable `message_id`, preserving received partial text with an error marker, rejecting empty chunks and post-completion writes, and demonstrating recovery on the next valid chunk. This is a local in-memory simulation only; no live model stream or UI runtime is connected.
+
+Prerequisite: Python 3.9 or later (standard library only). From the repository root, run `python3 07-building-chat-applications/applied-labs/r40-t045/example.py` on the two-message fixture (`msg-001` appends `"Hello, "` + `"world!"` -> `"Hello, world!"` and rejects `" extra"` after completion; `msg-002` rejects empty `""`, records `"STREAM_TIMEOUT"` while preserving `"Partial answer: "`, then recovers and completes `"Partial answer: recovered!"`).
+
 ## Great Work! Continue the Journey
 
 After completing this lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue leveling up your Generative AI knowledge!

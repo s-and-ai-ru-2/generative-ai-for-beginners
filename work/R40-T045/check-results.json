@@ -1,0 +1,341 @@
+{
+  "task_id": "R40-T045",
+  "created_at_utc": "2026-12-01T11:49:04.809604+00:00",
+  "tool_versions": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "records": [
+    {
+      "name": "unittest_discovery",
+      "input": {
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "07-building-chat-applications/applied-labs/r40-t045",
+          "-p",
+          "test_*.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "minimum_test_count": 1
+      },
+      "actual": {
+        "returncode": 0,
+        "test_count": 4,
+        "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+      }
+    },
+    {
+      "name": "fixture_streaming_failure_and_recovery",
+      "input": {
+        "fixture": "run_fixture()",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/07-building-chat-applications/applied-labs/r40-t045/example.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "msg1_content": "Hello, world!",
+        "msg1_status": "complete",
+        "msg2_content": "Partial answer: recovered!",
+        "msg2_status": "complete"
+      },
+      "actual": {
+        "returncode": 0,
+        "msg1_content": "Hello, world!",
+        "msg1_status": "complete",
+        "msg2_content": "Partial answer: recovered!",
+        "msg2_status": "complete",
+        "report": {
+          "simulation_mode": "Local in-memory chat-view state simulation (no live LLM stream, network transport, or UI DOM)",
+          "normal_and_post_completion": {
+            "final_state": {
+              "message_id": "msg-001",
+              "status": "complete",
+              "content": "Hello, world!",
+              "chunks": [
+                "Hello, ",
+                "world!"
+              ],
+              "error_marker": null
+            },
+            "post_completion_rejection": "cannot append chunk after message 'msg-001' is complete",
+            "trace": [
+              {
+                "event": "init",
+                "state": {
+                  "message_id": "msg-001",
+                  "status": "pending",
+                  "content": "",
+                  "chunks": [],
+                  "error_marker": null
+                }
+              },
+              {
+                "event": "append('Hello, ')",
+                "state": {
+                  "message_id": "msg-001",
+                  "status": "streaming",
+                  "content": "Hello, ",
+                  "chunks": [
+                    "Hello, "
+                  ],
+                  "error_marker": null
+                }
+              },
+              {
+                "event": "append('world!')",
+                "state": {
+                  "message_id": "msg-001",
+                  "status": "streaming",
+                  "content": "Hello, world!",
+                  "chunks": [
+                    "Hello, ",
+                    "world!"
+                  ],
+                  "error_marker": null
+                }
+              },
+              {
+                "event": "complete",
+                "state": {
+                  "message_id": "msg-001",
+                  "status": "complete",
+                  "content": "Hello, world!",
+                  "chunks": [
+                    "Hello, ",
+                    "world!"
+                  ],
+                  "error_marker": null
+                }
+              },
+              {
+                "event": "append(' extra')_rejected",
+                "error": "cannot append chunk after message 'msg-001' is complete",
+                "state": {
+                  "message_id": "msg-001",
+                  "status": "complete",
+                  "content": "Hello, world!",
+                  "chunks": [
+                    "Hello, ",
+                    "world!"
+                  ],
+                  "error_marker": null
+                }
+              }
+            ]
+          },
+          "failure_and_recovery": {
+            "final_state": {
+              "message_id": "msg-002",
+              "status": "complete",
+              "content": "Partial answer: recovered!",
+              "chunks": [
+                "Partial answer: ",
+                "recovered!"
+              ],
+              "error_marker": null
+            },
+            "missing_data_error": "chunk must be non-empty; empty/missing chunk data rejected while preserving prior text",
+            "trace": [
+              {
+                "event": "init",
+                "state": {
+                  "message_id": "msg-002",
+                  "status": "pending",
+                  "content": "",
+                  "chunks": [],
+                  "error_marker": null
+                }
+              },
+              {
+                "event": "append('Partial answer: ')",
+                "state": {
+                  "message_id": "msg-002",
+                  "status": "streaming",
+                  "content": "Partial answer: ",
+                  "chunks": [
+                    "Partial answer: "
+                  ],
+                  "error_marker": null
+                }
+              },
+              {
+                "event": "append('')_missing_data_rejected",
+                "error": "chunk must be non-empty; empty/missing chunk data rejected while preserving prior text",
+                "state": {
+                  "message_id": "msg-002",
+                  "status": "streaming",
+                  "content": "Partial answer: ",
+                  "chunks": [
+                    "Partial answer: "
+                  ],
+                  "error_marker": null
+                }
+              },
+              {
+                "event": "fail('STREAM_TIMEOUT')",
+                "state": {
+                  "message_id": "msg-002",
+                  "status": "error",
+                  "content": "Partial answer: ",
+                  "chunks": [
+                    "Partial answer: "
+                  ],
+                  "error_marker": "STREAM_TIMEOUT"
+                }
+              },
+              {
+                "event": "recover()",
+                "state": {
+                  "message_id": "msg-002",
+                  "status": "streaming",
+                  "content": "Partial answer: ",
+                  "chunks": [
+                    "Partial answer: "
+                  ],
+                  "error_marker": null
+                }
+              },
+              {
+                "event": "append('recovered!')",
+                "state": {
+                  "message_id": "msg-002",
+                  "status": "streaming",
+                  "content": "Partial answer: recovered!",
+                  "chunks": [
+                    "Partial answer: ",
+                    "recovered!"
+                  ],
+                  "error_marker": null
+                }
+              },
+              {
+                "event": "complete",
+                "state": {
+                  "message_id": "msg-002",
+                  "status": "complete",
+                  "content": "Partial answer: recovered!",
+                  "chunks": [
+                    "Partial answer: ",
+                    "recovered!"
+                  ],
+                  "error_marker": null
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "boundary_single_char_valid_chunk",
+      "input": {
+        "chunk": "x",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/07-building-chat-applications/applied-labs/r40-t045/example.py",
+          "--check-invalid-chunk",
+          "x"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "content": "Prefix x",
+        "status": "streaming"
+      },
+      "actual": {
+        "returncode": 0,
+        "content": "Prefix x",
+        "status": "streaming"
+      }
+    },
+    {
+      "name": "failure_empty_chunk_rejected_nonzero",
+      "input": {
+        "chunk": "",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/07-building-chat-applications/applied-labs/r40-t045/example.py",
+          "--check-invalid-chunk",
+          ""
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "stderr_contains": "non-empty"
+      },
+      "actual": {
+        "returncode": 2,
+        "stderr": "usage: example.py [-h] [--check-invalid-chunk CHECK_INVALID_CHUNK]\n                  [--reject-after-complete]\nexample.py: error: chunk must be non-empty; empty/missing chunk data rejected while preserving prior text"
+      }
+    },
+    {
+      "name": "failure_post_completion_chunk_rejected_nonzero",
+      "input": {
+        "action": "append_after_complete",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/07-building-chat-applications/applied-labs/r40-t045/example.py",
+          "--reject-after-complete"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "stderr_contains": "complete"
+      },
+      "actual": {
+        "returncode": 2,
+        "stderr": "usage: example.py [-h] [--check-invalid-chunk CHECK_INVALID_CHUNK]\n                  [--reject-after-complete]\nexample.py: error: cannot append chunk after message 'msg-cli' is complete"
+      }
+    },
+    {
+      "name": "deliberate_wrong_result_fails",
+      "input": {
+        "deliberate_expected": "world!Hello, ",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "-c",
+          "import sys, unittest\nsys.path.insert(0, '07-building-chat-applications/applied-labs/r40-t045')\nfrom example import ChatResponseState\nclass DeliberateWrongCheck(unittest.TestCase):\n    def test_wrong_order(self):\n        s = ChatResponseState('msg-1')\n        s.append_chunk('Hello, ')\n        s.append_chunk('world!')\n        self.assertEqual(s.content, 'world!Hello, ')\nunittest.main()\n"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "test_count": 1,
+        "stderr_contains": "FAILED (failures=1)"
+      },
+      "actual": {
+        "returncode": 1,
+        "test_count": 1,
+        "stderr": "F\n======================================================================\nFAIL: test_wrong_order (__main__.DeliberateWrongCheck)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<string>\", line 9, in test_wrong_order\nAssertionError: 'Hello, world!' != 'world!Hello, '\n- Hello, world!\n+ world!Hello, \n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)"
+      }
+    },
+    {
+      "name": "lesson_documentation_parity",
+      "input": {
+        "lesson_readme": "07-building-chat-applications/README.md",
+        "lab_readme": "07-building-chat-applications/applied-labs/r40-t045/README.md"
+      },
+      "expected": {
+        "lesson_has_tracked_link": true,
+        "both_have_exact_invocation": true,
+        "both_name_python_prerequisite": true,
+        "lab_json_matches_example": true
+      },
+      "actual": {
+        "lesson_has_tracked_link": true,
+        "both_have_exact_invocation": true,
+        "both_name_python_prerequisite": true,
+        "lab_json_matches_example": true
+      }
+    }
+  ],
+  "failures": []
+}
