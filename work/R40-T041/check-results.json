@@ -1,0 +1,206 @@
+{
+  "task_id": "R40-T041",
+  "created_at_utc": "2026-12-01T11:45:30.807113+00:00",
+  "tool_versions": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "records": [
+    {
+      "name": "unittest_discovery",
+      "input": {
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "08-building-search-applications/applied-labs/r40-t041",
+          "-p",
+          "test_*.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "minimum_test_count": 1
+      },
+      "actual": {
+        "returncode": 0,
+        "test_count": 7,
+        "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.000s\n\nOK"
+      }
+    },
+    {
+      "name": "normal_red_query_tie_break",
+      "input": {
+        "query": "red",
+        "min_score": 1,
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/08-building-search-applications/applied-labs/r40-t041/example.py",
+          "--query",
+          "red",
+          "--min-score",
+          "1"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "report": {
+          "query": "red",
+          "query_tokens": [
+            "red"
+          ],
+          "min_score": 1,
+          "scoring_mode": "Local token-overlap simulation (keyword overlap; not vector embeddings or cosine similarity)",
+          "results": [
+            {
+              "source_id": "doc-1",
+              "score": 1,
+              "matched_tokens": [
+                "red"
+              ],
+              "text": "red apple"
+            },
+            {
+              "source_id": "doc-2",
+              "score": 1,
+              "matched_tokens": [
+                "red"
+              ],
+              "text": "red berry"
+            }
+          ],
+          "omitted_count": 1
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "report": {
+          "query": "red",
+          "query_tokens": [
+            "red"
+          ],
+          "min_score": 1,
+          "scoring_mode": "Local token-overlap simulation (keyword overlap; not vector embeddings or cosine similarity)",
+          "results": [
+            {
+              "source_id": "doc-1",
+              "score": 1,
+              "matched_tokens": [
+                "red"
+              ],
+              "text": "red apple"
+            },
+            {
+              "source_id": "doc-2",
+              "score": 1,
+              "matched_tokens": [
+                "red"
+              ],
+              "text": "red berry"
+            }
+          ],
+          "omitted_count": 1
+        }
+      }
+    },
+    {
+      "name": "boundary_min_score_two",
+      "input": {
+        "query": "red apple",
+        "min_score": 2,
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/08-building-search-applications/applied-labs/r40-t041/example.py",
+          "--query",
+          "red apple",
+          "--min-score",
+          "2"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "result_ids": [
+          "doc-1"
+        ],
+        "omitted_count": 2
+      },
+      "actual": {
+        "returncode": 0,
+        "result_ids": [
+          "doc-1"
+        ],
+        "omitted_count": 2
+      }
+    },
+    {
+      "name": "failure_blank_query_rejected",
+      "input": {
+        "query": " ",
+        "min_score": 1,
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/08-building-search-applications/applied-labs/r40-t041/example.py",
+          "--query",
+          " ",
+          "--min-score",
+          "1"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "stderr_contains": "alphanumeric"
+      },
+      "actual": {
+        "returncode": 2,
+        "stderr": "usage: example.py [-h] [--query QUERY] [--min-score MIN_SCORE]\nexample.py: error: query must contain at least one alphanumeric token"
+      }
+    },
+    {
+      "name": "deliberate_wrong_result_fails",
+      "input": {
+        "expected_ids": [
+          "doc-2",
+          "doc-1"
+        ],
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "-c",
+          "import sys, unittest\nsys.path.insert(0, '08-building-search-applications/applied-labs/r40-t041')\nfrom example import rank_corpus\nclass DeliberateWrongCheck(unittest.TestCase):\n    def test_wrong_order(self):\n        res = rank_corpus('red')\n        self.assertEqual([r['source_id'] for r in res['results']], ['doc-2', 'doc-1'])\nunittest.main()\n"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "test_count": 1,
+        "stderr_contains": "FAILED (failures=1)"
+      },
+      "actual": {
+        "returncode": 1,
+        "test_count": 1,
+        "stderr": "F\n======================================================================\nFAIL: test_wrong_order (__main__.DeliberateWrongCheck)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<string>\", line 7, in test_wrong_order\nAssertionError: Lists differ: ['doc-1', 'doc-2'] != ['doc-2', 'doc-1']\n\nFirst differing element 0:\n'doc-1'\n'doc-2'\n\n- ['doc-1', 'doc-2']\n+ ['doc-2', 'doc-1']\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)"
+      }
+    },
+    {
+      "name": "lesson_documentation_parity",
+      "input": {
+        "lesson_readme": "08-building-search-applications/README.md",
+        "lab_readme": "08-building-search-applications/applied-labs/r40-t041/README.md"
+      },
+      "expected": {
+        "lesson_has_tracked_link": true,
+        "both_have_exact_invocation": true,
+        "both_name_python_prerequisite": true,
+        "lab_json_matches_example": true
+      },
+      "actual": {
+        "lesson_has_tracked_link": true,
+        "both_have_exact_invocation": true,
+        "both_name_python_prerequisite": true,
+        "lab_json_matches_example": true
+      }
+    }
+  ],
+  "failures": []
+}

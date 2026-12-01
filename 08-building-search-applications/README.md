@@ -156,6 +156,12 @@ When you run the notebook, you'll be prompted to enter a query. The input box wi
 
 ![Input box for the user to input a query](./images/notebook-search.png?WT.mc_id=academic-105485-koreyst)
 
+## Applied Lab: Ranked Search with Stable Ties
+
+The local [ranked search with stable ties example](./applied-labs/r40-t041/README.md?WT.mc_id=academic-105485-koreyst) illustrates retrieval scoring, threshold filtering, tie-breaking, and provenance on a three-document fixture (`doc-1`: `red apple`, `doc-2`: `red berry`, `doc-3`: `blue sky`). This is a local keyword token-overlap simulation rather than real vector embeddings, cosine similarity, or an Azure OpenAI call.
+
+Prerequisite: Python 3.9 or later (standard library only). From the repository root, run `python3 08-building-search-applications/applied-labs/r40-t041/example.py --query "red" --min-score 1`: `doc-1` and `doc-2` both score `1` and tie-break by `source_id` (`doc-1`, `doc-2`), while `doc-3` scores `0` and is omitted (`omitted_count: 1`).
+
 ## Great Work! Continue Your Learning
 
 After completing this lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue leveling up your Generative AI knowledge!
