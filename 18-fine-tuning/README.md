@@ -126,6 +126,24 @@ The following resources provide step-by-step tutorials that walk you through a r
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | 🦥 Unsloth | [Fine-tuning LLMs with Unsloth](https://github.com/unslothai/unsloth?WT.mc_id=academic-105485-koreyst)                                                         | Unsloth is an open-source framework that supports LLM fine-tuning and reinforcement learning (RL). Unsloth streamlines local training, evaluation, and deployment with ready to use [notebooks](https://github.com/unslothai/notebooks?WT.mc_id=academic-105485-koreyst). It also supports text-to-speech (TTS), BERT and multimodal models. To get started, read their step-by-step [Fine-tuning LLMs Guide](https://docs.unsloth.ai/get-started/fine-tuning-llms-guide).                                                                          |
 |              |                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+## Applied Lab: Counting Trainable Parameters
+
+Before launching a fine-tuning job it helps to know how many parameters a freeze configuration actually leaves trainable. The [R40-T036 applied lab](./applied-labs/r40-t036/README.md) is a small **simulation** (no model download, GPU or cloud account) that counts total and trainable parameters from a named-parameter manifest, applies a prefix-based freeze rule, and reports freeze prefixes that matched nothing.
+
+```bash
+python3 18-fine-tuning/applied-labs/r40-t036/example.py
+```
+
+With the fixture `{"encoder": 100, "head": 20}` and `encoder` frozen, the expected output is:
+
+```text
+manifest={'encoder': 100, 'head': 20} freeze=['encoder']
+total=120 trainable=20 frozen=100 unmatched=[]
+freeze=['encoder', 'decoder'] -> unmatched=['decoder'] (warning: 'decoder' froze nothing)
+```
+
+Run the tests with `python3 -m unittest discover -s 18-fine-tuning/applied-labs/r40-t036 -p "test_*.py"`. Only Python 3 is required.
+
 ## Assignment
 
 Select one of the tutorials above and walk through them. _We may replicate a version of these tutorials in Jupyter Notebooks in this repo for reference only. Please use the original sources directly to get the latest versions_.
