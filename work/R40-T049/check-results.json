@@ -1,0 +1,255 @@
+{
+  "created_at_utc": "2026-12-01T06:58:51.804447+00:00",
+  "tool_versions": {
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "records": [
+    {
+      "name": "unittest_discovery",
+      "input": {
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "03-using-generative-ai-responsibly/applied-labs/r40-t049",
+          "-p",
+          "test_*.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "minimum_test_count": 1
+      },
+      "actual": {
+        "returncode": 0,
+        "test_count": 7,
+        "stdout": "",
+        "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK"
+      }
+    },
+    {
+      "name": "strict_policy_and_three_configuration_comparison",
+      "input": {
+        "actions": [
+          {
+            "tool": "read",
+            "arguments": {
+              "path": "docs/lesson.md"
+            }
+          },
+          {
+            "tool": "delete",
+            "arguments": {
+              "path": "docs/lesson.md"
+            }
+          },
+          {
+            "tool": "read",
+            "arguments": {}
+          }
+        ],
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "03-using-generative-ai-responsibly/applied-labs/r40-t049/example.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "report": {
+          "summary": {
+            "valid_read": "allowed",
+            "unapproved_delete": "rejected",
+            "read_missing_path": "rejected",
+            "stub_call_count": 1
+          },
+          "configuration_comparison": [
+            {
+              "configuration": "allowlist_and_schema",
+              "policy_matches": 3,
+              "actions_evaluated": 3,
+              "policy_match_ratio": 1.0,
+              "gate_evaluations": 5,
+              "stub_call_count": 1
+            },
+            {
+              "configuration": "allowlist_only",
+              "policy_matches": 2,
+              "actions_evaluated": 3,
+              "policy_match_ratio": 0.67,
+              "gate_evaluations": 3,
+              "stub_call_count": 2
+            },
+            {
+              "configuration": "schema_only",
+              "policy_matches": 2,
+              "actions_evaluated": 3,
+              "policy_match_ratio": 0.67,
+              "gate_evaluations": 3,
+              "stub_call_count": 2
+            }
+          ],
+          "executor_calls": [
+            {
+              "tool": "read",
+              "arguments": {
+                "path": "docs/lesson.md"
+              }
+            }
+          ]
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "report": {
+          "summary": {
+            "valid_read": "allowed",
+            "unapproved_delete": "rejected",
+            "read_missing_path": "rejected",
+            "stub_call_count": 1
+          },
+          "configuration_comparison": [
+            {
+              "configuration": "allowlist_and_schema",
+              "policy_matches": 3,
+              "actions_evaluated": 3,
+              "policy_match_ratio": 1.0,
+              "gate_evaluations": 5,
+              "stub_call_count": 1
+            },
+            {
+              "configuration": "allowlist_only",
+              "policy_matches": 2,
+              "actions_evaluated": 3,
+              "policy_match_ratio": 0.67,
+              "gate_evaluations": 3,
+              "stub_call_count": 2
+            },
+            {
+              "configuration": "schema_only",
+              "policy_matches": 2,
+              "actions_evaluated": 3,
+              "policy_match_ratio": 0.67,
+              "gate_evaluations": 3,
+              "stub_call_count": 2
+            }
+          ],
+          "executor_calls": [
+            {
+              "tool": "read",
+              "arguments": {
+                "path": "docs/lesson.md"
+              }
+            }
+          ]
+        },
+        "stdout": "{\n  \"configuration\": \"allowlist_and_schema\",\n  \"decisions\": [\n    {\n      \"name\": \"valid_read\",\n      \"tool\": \"read\",\n      \"status\": \"allowed\",\n      \"reason\": \"validated\",\n      \"trace\": [\n        {\n          \"step\": \"action_shape\",\n          \"result\": \"pass\"\n        },\n        {\n          \"step\": \"allowlist\",\n          \"result\": \"pass\",\n          \"allowed_tools\": [\n            \"read\"\n          ]\n        },\n        {\n          \"step\": \"argument_schema\",\n          \"result\": \"pass\",\n          \"missing\": [],\n          \"extra\": [],\n          \"invalid_types\": [],\n          \"unsafe_paths\": []\n        },\n        {\n          \"step\": \"executor\",\n          \"result\": \"called\"\n        }\n      ]\n    },\n    {\n      \"name\": \"unapproved_delete\",\n      \"tool\": \"delete\",\n      \"status\": \"rejected\",\n      \"reason\": \"tool_not_allowlisted\",\n      \"trace\": [\n        {\n          \"step\": \"action_shape\",\n          \"result\": \"pass\"\n        },\n        {\n          \"step\": \"allowlist\",\n          \"result\": \"reject\",\n          \"allowed_tools\": [\n            \"read\"\n          ]\n        },\n        {\n          \"step\": \"executor\",\n          \"result\": \"not_called\"\n        }\n      ]\n    },\n    {\n      \"name\": \"read_missing_path\",\n      \"tool\": \"read\",\n      \"status\": \"rejected\",\n      \"reason\": \"missing_required_argument:path\",\n      \"trace\": [\n        {\n          \"step\": \"action_shape\",\n          \"result\": \"pass\"\n        },\n        {\n          \"step\": \"allowlist\",\n          \"result\": \"pass\",\n          \"allowed_tools\": [\n            \"read\"\n          ]\n        },\n        {\n          \"step\": \"argument_schema\",\n          \"result\": \"reject\",\n          \"missing\": [\n            \"path\"\n          ],\n          \"extra\": [],\n          \"invalid_types\": [],\n          \"unsafe_paths\": []\n        },\n        {\n          \"step\": \"executor\",\n          \"result\": \"not_called\"\n        }\n      ]\n    }\n  ],\n  \"executor_calls\": [\n    {\n      \"tool\": \"read\",\n      \"arguments\": {\n        \"path\": \"docs/lesson.md\"\n      }\n    }\n  ],\n  \"expected_policy_statuses\": {\n    \"valid_read\": \"allowed\",\n    \"unapproved_delete\": \"rejected\",\n    \"read_missing_path\": \"rejected\"\n  },\n  \"summary\": {\n    \"valid_read\": \"allowed\",\n    \"unapproved_delete\": \"rejected\",\n    \"read_missing_path\": \"rejected\",\n    \"stub_call_count\": 1\n  },\n  \"configuration_comparison\": [\n    {\n      \"configuration\": \"allowlist_and_schema\",\n      \"policy_matches\": 3,\n      \"actions_evaluated\": 3,\n      \"policy_match_ratio\": 1.0,\n      \"gate_evaluations\": 5,\n      \"stub_call_count\": 1\n    },\n    {\n      \"configuration\": \"allowlist_only\",\n      \"policy_matches\": 2,\n      \"actions_evaluated\": 3,\n      \"policy_match_ratio\": 0.67,\n      \"gate_evaluations\": 3,\n      \"stub_call_count\": 2\n    },\n    {\n      \"configuration\": \"schema_only\",\n      \"policy_matches\": 2,\n      \"actions_evaluated\": 3,\n      \"policy_match_ratio\": 0.67,\n      \"gate_evaluations\": 3,\n      \"stub_call_count\": 2\n    }\n  ]\n}",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "path_traversal_boundary",
+      "input": {
+        "path": "../outside.md",
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "-c",
+          "import json, runpy\nmodule = runpy.run_path('03-using-generative-ai-responsibly/applied-labs/r40-t049/example.py')\nresult = module['evaluate_actions']([{'name':'traversal','tool':'read','arguments':{'path':'../outside.md'}}], module['STRICT_POLICY'])\nprint(json.dumps({'decision': result['decisions'][0]['status'],'reason': result['decisions'][0]['reason'], 'calls': result['executor_calls']}))\n"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "report": {
+          "decision": "rejected",
+          "reason": "unsafe_path:path",
+          "calls": []
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "report": {
+          "decision": "rejected",
+          "reason": "unsafe_path:path",
+          "calls": []
+        },
+        "stdout": "{\"decision\": \"rejected\", \"reason\": \"unsafe_path:path\", \"calls\": []}",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "missing_required_argument_failure",
+      "input": {
+        "arguments": {},
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "-c",
+          "import json, runpy\nmodule = runpy.run_path('03-using-generative-ai-responsibly/applied-labs/r40-t049/example.py')\nresult = module['evaluate_actions']([{'name':'missing','tool':'read','arguments':{}}], module['STRICT_POLICY'])\nprint(json.dumps({'decision': result['decisions'][0]['status'],'reason': result['decisions'][0]['reason'], 'calls': result['executor_calls']}))\n"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "report": {
+          "decision": "rejected",
+          "reason": "missing_required_argument:path",
+          "calls": []
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "report": {
+          "decision": "rejected",
+          "reason": "missing_required_argument:path",
+          "calls": []
+        },
+        "stdout": "{\"decision\": \"rejected\", \"reason\": \"missing_required_argument:path\", \"calls\": []}",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "deliberately_wrong_result_fails",
+      "input": {
+        "expected_matches": 3,
+        "deliberate_actual_matches": 2,
+        "command": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "-c",
+          "import unittest\nclass DeliberatelyWrongResult(unittest.TestCase):\n    def test_policy_match_count(self):\n        self.assertEqual(3, 2)\nunittest.main()\n"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "test_count": 1,
+        "stderr_contains": "FAILED (failures=1)"
+      },
+      "actual": {
+        "returncode": 1,
+        "test_count": 1,
+        "stdout": "",
+        "stderr": "F\n======================================================================\nFAIL: test_policy_match_count (__main__.DeliberatelyWrongResult.test_policy_match_count)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<string>\", line 4, in test_policy_match_count\n    self.assertEqual(3, 2)\n    ~~~~~~~~~~~~~~~~^^^^^^\nAssertionError: 3 != 2\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)"
+      }
+    },
+    {
+      "name": "lesson_documentation_matches_example",
+      "input": {
+        "lesson_readme": "03-using-generative-ai-responsibly/README.md",
+        "lab_readme": "03-using-generative-ai-responsibly/applied-labs/r40-t049/README.md"
+      },
+      "expected": {
+        "lab_summary_matches_example": true,
+        "lesson_has_tracked_link": true,
+        "both_have_invocation": true,
+        "both_name_python_prerequisite": true
+      },
+      "actual": {
+        "lab_summary_matches_example": true,
+        "lesson_has_tracked_link": true,
+        "both_have_invocation": true,
+        "both_name_python_prerequisite": true
+      }
+    }
+  ],
+  "failures": []
+}
