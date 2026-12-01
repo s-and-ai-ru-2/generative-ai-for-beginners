@@ -285,6 +285,31 @@ In its more complex form like [this example from LangChain](https://python.langc
 
 Finally, the real value of templates lies in the ability to create and publish _prompt libraries_ for vertical application domains - where the prompt template is now _optimized_ to reflect application-specific context or examples that make the responses more relevant and accurate for the targeted user audience. The [Prompts For Edu](https://github.com/microsoft/prompts-for-edu?WT.mc_id=academic-105485-koreyst) repository is a great example of this approach, curating a library of prompts for the education domain with emphasis on key objectives like lesson planning, curriculum design, student tutoring etc.
 
+### Applied Lab: Rendering Templates Safely
+
+The [R40-T037 applied lab](./applied-labs/r40-t037/README.md) turns the idea of placeholders into a small, local Python example. It does **not** call a model. The fixed instruction is the template, and user data can only enter through declared fields. Missing or unknown fields are rejected, and braces typed by the user stay literal instead of becoming new placeholders. Note that templating alone does **not** prevent prompt injection, because the model still reads the user's text.
+
+```bash
+python3 04-prompt-engineering-fundamentals/applied-labs/r40-t037/example.py
+```
+
+Expected output:
+
+```text
+template: You are a tutor. Explain {topic} to {name} in two sentences.
+declared fields: ['topic', 'name']
+1) values={'name': 'Asha', 'topic': 'tokenization'}
+   -> You are a tutor. Explain tokenization to Asha in two sentences.
+2) values={'name': 'Asha'}
+   -> TemplateError: missing field(s): topic
+3) values={'name': 'Asha', 'topic': 'the {name} placeholder'}
+   -> You are a tutor. Explain the {name} placeholder to Asha in two sentences.
+4) values={'name': 'Asha', 'topic': 'tokens', 'role': 'admin'}
+   -> TemplateError: unknown field(s): role
+```
+
+Run the tests with `python3 -m unittest discover -s 04-prompt-engineering-fundamentals/applied-labs/r40-t037 -p "test_*.py"`. Only Python 3 is required.
+
 ## Supporting Content
 
 If we think about prompt construction as having a instruction (task) and a target (primary content), then _secondary content_ is like additional context we provide to **influence the output in some way**. It could be tuning parameters, formatting instructions, topic taxonomies etc. that can help the model _tailor_ its response to be suit the desired user objectives or expectations.

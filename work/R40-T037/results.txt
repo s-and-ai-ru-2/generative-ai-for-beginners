@@ -1,0 +1,36 @@
+== unittest (real code) ==
+exit=0 tests=14
+OK
+
+== expected CLI output ==
+template: You are a tutor. Explain {topic} to {name} in two sentences.
+declared fields: ['topic', 'name']
+1) values={'name': 'Asha', 'topic': 'tokenization'}
+   -> You are a tutor. Explain tokenization to Asha in two sentences.
+2) values={'name': 'Asha'}
+   -> TemplateError: missing field(s): topic
+3) values={'name': 'Asha', 'topic': 'the {name} placeholder'}
+   -> You are a tutor. Explain the {name} placeholder to Asha in two sentences.
+4) values={'name': 'Asha', 'topic': 'tokens', 'role': 'admin'}
+   -> TemplateError: unknown field(s): role
+
+== actual CLI output ==
+template: You are a tutor. Explain {topic} to {name} in two sentences.
+declared fields: ['topic', 'name']
+1) values={'name': 'Asha', 'topic': 'tokenization'}
+   -> You are a tutor. Explain tokenization to Asha in two sentences.
+2) values={'name': 'Asha'}
+   -> TemplateError: missing field(s): topic
+3) values={'name': 'Asha', 'topic': 'the {name} placeholder'}
+   -> You are a tutor. Explain the {name} placeholder to Asha in two sentences.
+4) values={'name': 'Asha', 'topic': 'tokens', 'role': 'admin'}
+   -> TemplateError: unknown field(s): role
+
+== unittest (deliberate wrong change: values re-parsed in a second pass, so braces in user data get expanded) ==
+exit=1 tests=14
+FAILED (failures=2, errors=2)
+
+== tools ==
+Python 3.13.18 (standard library only)
+
+RESULT: PASS
