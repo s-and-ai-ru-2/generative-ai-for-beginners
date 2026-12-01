@@ -1,0 +1,28 @@
+== unittest (real code) ==
+exit=0 tests=13
+OK
+
+== expected CLI output ==
+Model Alpha: training_data=yes weights=yes evaluation_code=yes fine_tuning_code=yes training_metrics=yes
+  -> OPEN SOURCE (all five lesson criteria are public)
+Model Beta: training_data=no weights=yes evaluation_code=yes fine_tuning_code=yes training_metrics=yes
+  -> OPEN MODEL (weights public; not public: training_data)
+Model Gamma: training_data=yes weights=? evaluation_code=yes fine_tuning_code=yes training_metrics=yes
+  -> NEEDS MORE INFORMATION (unknown: weights)
+
+== actual CLI output ==
+Model Alpha: training_data=yes weights=yes evaluation_code=yes fine_tuning_code=yes training_metrics=yes
+  -> OPEN SOURCE (all five lesson criteria are public)
+Model Beta: training_data=no weights=yes evaluation_code=yes fine_tuning_code=yes training_metrics=yes
+  -> OPEN MODEL (weights public; not public: training_data)
+Model Gamma: training_data=yes weights=? evaluation_code=yes fine_tuning_code=yes training_metrics=yes
+  -> NEEDS MORE INFORMATION (unknown: weights)
+
+== unittest (deliberate wrong change: a known-missing item no longer downgrades OPEN SOURCE to OPEN MODEL) ==
+exit=1 tests=13
+FAILED (failures=4, errors=3)
+
+== tools ==
+Python 3.13.18 (standard library only)
+
+RESULT: PASS

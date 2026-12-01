@@ -70,6 +70,33 @@ Source: Artificial Analysis
 
 If working on a specific use case, searching for fine-tuned versions that are focused on the same area can be effective. Experimenting with multiple open models to see how they perform according to your and your users' expectations is another good practice
 
+## Applied Lab: Open Source or Open Model?
+
+The [R40-T040 applied lab](./applied-labs/r40-t040/README.md) applies the definition from [What are Open Source Models?](#what-are-open-source-models) to three **fictional** models (a simulation: no real model is assessed, and nothing is downloaded). It also includes three practice questions with answers. The checker fails if any decision in this table is changed.
+
+| Scenario | Facts (training data / weights / eval code / fine-tuning code / metrics) | Expected decision | Rationale from the lesson |
+|----------|------------------------------------------------------------------------|-------------------|---------------------------|
+| Model Alpha | yes / yes / yes / yes / yes | OPEN SOURCE | Every item the lesson lists for the traditional definition is public. |
+| Model Beta | no / yes / yes / yes / yes | OPEN MODEL | Weights and code are public, but the training data is not. Missing even one item means the model does not meet the definition, so the lesson calls it an "open model". |
+| Model Gamma | yes / ? / yes / yes / yes | NEEDS MORE INFORMATION | Whether the weights are public is unknown. That fact decides between "open" and "not open", so the checker refuses to guess. |
+
+```bash
+python3 16-open-source-models/applied-labs/r40-t040/example.py
+```
+
+Expected output:
+
+```text
+Model Alpha: training_data=yes weights=yes evaluation_code=yes fine_tuning_code=yes training_metrics=yes
+  -> OPEN SOURCE (all five lesson criteria are public)
+Model Beta: training_data=no weights=yes evaluation_code=yes fine_tuning_code=yes training_metrics=yes
+  -> OPEN MODEL (weights public; not public: training_data)
+Model Gamma: training_data=yes weights=? evaluation_code=yes fine_tuning_code=yes training_metrics=yes
+  -> NEEDS MORE INFORMATION (unknown: weights)
+```
+
+Run the tests with `python3 -m unittest discover -s 16-open-source-models/applied-labs/r40-t040 -p "test_*.py"`. Only Python 3 is required.
+
 ## Next Steps
 
 The best part about open models is that you can get started working with them pretty quickly. Check out the [Microsoft Foundry model catalog](https://ai.azure.com?WT.mc_id=academic-105485-koreyst), which features a specific Hugging Face collection with these models we discussed here.
