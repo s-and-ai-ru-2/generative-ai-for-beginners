@@ -1,0 +1,285 @@
+{
+  "task_id": "R40-T043",
+  "created_at_utc": "2026-12-01T11:47:31.474812+00:00",
+  "tool_versions": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "records": [
+    {
+      "name": "unittest_discovery",
+      "input": {
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "14-the-generative-ai-application-lifecycle/applied-labs/r40-t043",
+          "-p",
+          "test_*.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "minimum_test_count": 1
+      },
+      "actual": {
+        "returncode": 0,
+        "test_count": 6,
+        "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+      }
+    },
+    {
+      "name": "compare_direct_vs_expected_table",
+      "input": {
+        "fixture": "DEFAULT_FIXTURES",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/14-the-generative-ai-application-lifecycle/applied-labs/r40-t043/example.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "all_match": true,
+        "comparison_count": 4,
+        "secret_leaked": false
+      },
+      "actual": {
+        "returncode": 0,
+        "all_match": true,
+        "comparison_count": 4,
+        "secret_leaked": false,
+        "report": {
+          "execution_mode": "Local validation-only dry run (no subprocess is launched and no external service is called)",
+          "all_match": true,
+          "comparisons": [
+            {
+              "case": "valid_server_config",
+              "direct": {
+                "valid": true,
+                "reason": "valid_launch_config",
+                "detail": "configuration validated; environment values redacted without launching process",
+                "command": "python3",
+                "args": [
+                  "-m",
+                  "http.server",
+                  "8000"
+                ],
+                "env_keys": [
+                  "AZURE_OPENAI_API_KEY",
+                  "PORT"
+                ],
+                "redacted_env": {
+                  "AZURE_OPENAI_API_KEY": "***REDACTED***",
+                  "PORT": "***REDACTED***"
+                },
+                "launched": false,
+                "execution_mode": "Local validation-only dry run (no subprocess is launched and no external service is called)"
+              },
+              "table_expected": {
+                "valid": true,
+                "reason": "valid_launch_config",
+                "command": "python3",
+                "args": [
+                  "-m",
+                  "http.server",
+                  "8000"
+                ],
+                "env_keys": [
+                  "AZURE_OPENAI_API_KEY",
+                  "PORT"
+                ],
+                "redacted_env": {
+                  "AZURE_OPENAI_API_KEY": "***REDACTED***",
+                  "PORT": "***REDACTED***"
+                },
+                "launched": false
+              },
+              "matches_table": true
+            },
+            {
+              "case": "boundary_empty_args_and_env",
+              "direct": {
+                "valid": true,
+                "reason": "valid_launch_config",
+                "detail": "configuration validated; environment values redacted without launching process",
+                "command": "uvicorn",
+                "args": [],
+                "env_keys": [],
+                "redacted_env": {},
+                "launched": false,
+                "execution_mode": "Local validation-only dry run (no subprocess is launched and no external service is called)"
+              },
+              "table_expected": {
+                "valid": true,
+                "reason": "valid_launch_config",
+                "command": "uvicorn",
+                "args": [],
+                "env_keys": [],
+                "redacted_env": {},
+                "launched": false
+              },
+              "matches_table": true
+            },
+            {
+              "case": "invalid_missing_command",
+              "direct": {
+                "valid": false,
+                "reason": "missing_command",
+                "detail": "missing required 'command' field",
+                "command": null,
+                "args": null,
+                "env_keys": [],
+                "redacted_env": {},
+                "launched": false,
+                "execution_mode": "Local validation-only dry run (no subprocess is launched and no external service is called)"
+              },
+              "table_expected": {
+                "valid": false,
+                "reason": "missing_command",
+                "command": null,
+                "args": null,
+                "env_keys": [],
+                "redacted_env": {},
+                "launched": false
+              },
+              "matches_table": true
+            },
+            {
+              "case": "invalid_string_args",
+              "direct": {
+                "valid": false,
+                "reason": "args_must_be_array_not_string",
+                "detail": "'args' must be an argument array of strings, not a single string",
+                "command": null,
+                "args": null,
+                "env_keys": [],
+                "redacted_env": {},
+                "launched": false,
+                "execution_mode": "Local validation-only dry run (no subprocess is launched and no external service is called)"
+              },
+              "table_expected": {
+                "valid": false,
+                "reason": "args_must_be_array_not_string",
+                "command": null,
+                "args": null,
+                "env_keys": [],
+                "redacted_env": {},
+                "launched": false
+              },
+              "matches_table": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "boundary_empty_args_and_env_valid",
+      "input": {
+        "config_json": "{\"command\": \"uvicorn\", \"args\": [], \"env\": {}}",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/14-the-generative-ai-application-lifecycle/applied-labs/r40-t043/example.py",
+          "--config-json",
+          "{\"command\": \"uvicorn\", \"args\": [], \"env\": {}}",
+          "--fail-on-invalid"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "valid": true,
+        "launched": false
+      },
+      "actual": {
+        "returncode": 0,
+        "valid": true,
+        "launched": false
+      }
+    },
+    {
+      "name": "failure_string_args_rejected_nonzero",
+      "input": {
+        "config_json": "{\"command\": \"python3\", \"args\": \"-m http.server\", \"env\": {}}",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/14-the-generative-ai-application-lifecycle/applied-labs/r40-t043/example.py",
+          "--config-json",
+          "{\"command\": \"python3\", \"args\": \"-m http.server\", \"env\": {}}",
+          "--fail-on-invalid"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "reason": "args_must_be_array_not_string"
+      },
+      "actual": {
+        "returncode": 1,
+        "reason": "args_must_be_array_not_string"
+      }
+    },
+    {
+      "name": "failure_missing_command_rejected_nonzero",
+      "input": {
+        "config_json": "{\"args\": [\"-m\", \"http.server\"], \"env\": {}}",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/14-the-generative-ai-application-lifecycle/applied-labs/r40-t043/example.py",
+          "--config-json",
+          "{\"args\": [\"-m\", \"http.server\"], \"env\": {}}",
+          "--fail-on-invalid"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "reason": "missing_command"
+      },
+      "actual": {
+        "returncode": 1,
+        "reason": "missing_command"
+      }
+    },
+    {
+      "name": "deliberate_wrong_result_fails",
+      "input": {
+        "deliberate_assertion": "string args valid == True",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "-c",
+          "import sys, unittest\nsys.path.insert(0, '14-the-generative-ai-application-lifecycle/applied-labs/r40-t043')\nfrom example import validate_launch_config\nclass DeliberateWrongCheck(unittest.TestCase):\n    def test_wrong_valid(self):\n        res = validate_launch_config({'command': 'python3', 'args': '-m http.server', 'env': {}})\n        self.assertTrue(res['valid'])\nunittest.main()\n"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "test_count": 1,
+        "stderr_contains": "FAILED (failures=1)"
+      },
+      "actual": {
+        "returncode": 1,
+        "test_count": 1,
+        "stderr": "F\n======================================================================\nFAIL: test_wrong_valid (__main__.DeliberateWrongCheck)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<string>\", line 7, in test_wrong_valid\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)"
+      }
+    },
+    {
+      "name": "lesson_documentation_parity",
+      "input": {
+        "lesson_readme": "14-the-generative-ai-application-lifecycle/README.md",
+        "lab_readme": "14-the-generative-ai-application-lifecycle/applied-labs/r40-t043/README.md"
+      },
+      "expected": {
+        "lesson_has_tracked_link": true,
+        "both_have_exact_invocation": true,
+        "both_name_python_prerequisite": true,
+        "lab_json_matches_example": true
+      },
+      "actual": {
+        "lesson_has_tracked_link": true,
+        "both_have_exact_invocation": true,
+        "both_name_python_prerequisite": true,
+        "lab_json_matches_example": true
+      }
+    }
+  ],
+  "failures": []
+}

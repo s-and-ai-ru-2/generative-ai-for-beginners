@@ -79,6 +79,12 @@ Construct, from Proof-of-Concept(POC) until large scale applications with Prompt
 
 ![LLMOps with PromptFlow](./images/06-llm-promptflow.png?WT.mc_id=academic-105485-koreyst)
 
+## Applied Lab: Client-Configuration Validation and Redaction
+
+The local [launch-configuration validation example](./applied-labs/r40-t043/README.md?WT.mc_id=academic-105485-koreyst) validates a server launch configuration (`command`, `args` list, and named `env` keys), redacts all environment values (`***REDACTED***`), and compares direct validation against an independent expected-result table on identical inputs. This is a local dry-run simulation only: no server process is launched and no cloud service is contacted.
+
+Prerequisite: Python 3.9 or later (standard library only). From the repository root, run `python3 14-the-generative-ai-application-lifecycle/applied-labs/r40-t043/example.py` on the four-case fixture (`valid_server_config`, `boundary_empty_args_and_env`, `invalid_missing_command`, `invalid_string_args`): all four match the expected table (`all_match: true`, `launched: false`), while missing `command` and single-string `args` fail validation.
+
 ## Great! Continue your Learning!
 
 Amazing, now learn more about how we structure an application to use the concepts with the [Contoso Chat App](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), to check how Cloud Advocacy adds those concepts in demonstrations. For more content, check our [Ignite breakout session!
