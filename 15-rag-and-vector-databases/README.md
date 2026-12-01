@@ -241,6 +241,12 @@ There are many different use cases where RAG can improve your app, such as:
 
 - Image search based on vector embeddings, useful when doing image recognition and anomaly detection.
 
+## Applied Lab: Retrieval with Source IDs
+
+The local [lexical retrieval example](./applied-labs/r40-t050/README.md?WT.mc_id=academic-105485-koreyst) returns matching document IDs with overlap scores. Its fixture is A=`red apple`, B=`green apple`, C=`blue sky`; query `red apple` ranks A before B, and query `ocean` returns no matches. It is a lexical test double, not production vector search.
+
+From the repository root, run `python3 15-rag-and-vector-databases/applied-labs/r40-t050/example.py --query "red apple"` with Python 3.9 or later. The example uses only the standard library and local fixture documents.
+
 ## Summary
 
 We have covered the fundamental areas of RAG from adding our data to the application, the user query and output. To simplify creation of RAG, you can use frameworks such as Semantic Kernel, LangChain or AutoGen.
