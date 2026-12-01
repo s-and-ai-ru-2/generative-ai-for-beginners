@@ -659,6 +659,12 @@ What does the concept temperature do?
 
 When working on the assignment, try to vary the temperature, try setting it to 0, 0.5, and 1. Remember that 0 is the least varied and 1 is the most. What value works best for your app?
 
+## Applied Lab: Worked Decision Example with Offline Service Adapter
+
+The local [text-generation worked decision example](./applied-labs/r40-t044/README.md?WT.mc_id=academic-105485-koreyst) evaluates three Lesson 06 scenarios (normal `Llama-3.3-70B-Instruct` sampling request, boundary `gpt-5-mini` request with `temperature=0.5`, and missing API key) against a published decision table while placing the generation call behind a callable interface (`TextGenerationBackend`). It uses a deterministic offline mock (`LocalTextGenerationAdapter`) rather than calling live OpenAI or Microsoft Foundry endpoints.
+
+Prerequisite: Python 3.9 or later (standard library only). From the repository root, run `python3 06-text-generation-apps/applied-labs/r40-t044/example.py`: all three scenarios match the published table (`all_match: true`, `backend_call_count: 1`), and deliberately changing any decision causes the checker to fail.
+
 ## Great Work! Continue Your Learning
 
 After completing this lesson, check out our [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) to continue leveling up your Generative AI knowledge!

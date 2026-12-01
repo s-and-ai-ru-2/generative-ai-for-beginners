@@ -1,0 +1,227 @@
+{
+  "task_id": "R40-T044",
+  "created_at_utc": "2026-12-01T11:48:16.258216+00:00",
+  "tool_versions": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "records": [
+    {
+      "name": "unittest_discovery",
+      "input": {
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "06-text-generation-apps/applied-labs/r40-t044",
+          "-p",
+          "test_*.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "minimum_test_count": 1
+      },
+      "actual": {
+        "returncode": 0,
+        "test_count": 5,
+        "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+      }
+    },
+    {
+      "name": "three_scenario_decision_table_check",
+      "input": {
+        "scenarios": "DEFAULT_SCENARIOS",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/06-text-generation-apps/applied-labs/r40-t044/example.py"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "all_match": true,
+        "backend_call_count": 1,
+        "decisions": {
+          "normal_sampling_request": "dispatch_to_backend",
+          "boundary_reasoning_model_temperature": "reject_unsupported_temperature",
+          "missing_api_key_credential": "block_missing_credentials"
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "all_match": true,
+        "backend_call_count": 1,
+        "decisions": {
+          "normal_sampling_request": "dispatch_to_backend",
+          "boundary_reasoning_model_temperature": "reject_unsupported_temperature",
+          "missing_api_key_credential": "block_missing_credentials"
+        },
+        "report": {
+          "simulation_mode": "Offline local adapter simulation (replaces client.responses.create; no network call, API key, or live model)",
+          "all_match": true,
+          "scenario_count": 3,
+          "backend_call_count": 1,
+          "mismatches": [],
+          "results": [
+            {
+              "scenario_id": "normal_sampling_request",
+              "category": "normal",
+              "input_facts": {
+                "prompt": "Suggest 2 apple recipes without milk.",
+                "model": "Llama-3.3-70B-Instruct",
+                "supports_temperature": true,
+                "temperature": 0.5,
+                "max_output_tokens": 120,
+                "api_key_configured": true
+              },
+              "actual_decision": "dispatch_to_backend",
+              "rationale": "Lesson 06 notes that models such as Llama-3.3-70B-Instruct accept temperature alongside max_output_tokens and a configured API key, so dispatching is valid.",
+              "backend_called": true,
+              "backend_response": {
+                "adapter": "LocalTextGenerationAdapter",
+                "model": "Llama-3.3-70B-Instruct",
+                "output_text": "[SIMULATED OUTPUT for Llama-3.3-70B-Instruct] max_output_tokens=120 temperature=0.5"
+              },
+              "expected_decision": "dispatch_to_backend",
+              "matches_published_table": true
+            },
+            {
+              "scenario_id": "boundary_reasoning_model_temperature",
+              "category": "boundary",
+              "input_facts": {
+                "prompt": "Explain temperature in 2 sentences.",
+                "model": "gpt-5-mini",
+                "supports_temperature": false,
+                "temperature": 0.5,
+                "max_output_tokens": 1,
+                "api_key_configured": true
+              },
+              "actual_decision": "reject_unsupported_temperature",
+              "rationale": "Lesson 06 states that reasoning models like gpt-5-mini do not support temperature and fail with parameter-not-supported even when max_output_tokens is at the valid minimum boundary (1) and credentials are present.",
+              "backend_called": false,
+              "backend_response": null,
+              "expected_decision": "reject_unsupported_temperature",
+              "matches_published_table": true
+            },
+            {
+              "scenario_id": "missing_api_key_credential",
+              "category": "missing_information",
+              "input_facts": {
+                "prompt": "Summarize Lesson 06.",
+                "model": "Llama-3.3-70B-Instruct",
+                "supports_temperature": true,
+                "temperature": 0.5,
+                "max_output_tokens": 100,
+                "api_key_configured": false
+              },
+              "actual_decision": "block_missing_credentials",
+              "rationale": "Lesson 06 emphasizes setting OPENAI_API_KEY or AZURE_OPENAI_API_KEY via environment variables and warns that requests fail when the key is missing.",
+              "backend_called": false,
+              "backend_response": null,
+              "expected_decision": "block_missing_credentials",
+              "matches_published_table": true
+            }
+          ],
+          "unestablished_real_service_behaviors": [
+            "Live OpenAI or Microsoft Foundry authentication, endpoint routing, and quota/rate limits",
+            "Real LLM output quality, fluency, safety filtering, or temperature stochasticity",
+            "Actual server-side parameter-error payloads or token billing counts",
+            "Network latency, timeouts, and transient retry behavior"
+          ]
+        }
+      }
+    },
+    {
+      "name": "deliberate_changed_decision_fails_nonzero",
+      "input": {
+        "override": "normal_sampling_request=block_missing_credentials",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/06-text-generation-apps/applied-labs/r40-t044/example.py",
+          "--override-decision",
+          "normal_sampling_request=block_missing_credentials",
+          "--fail-on-mismatch"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "all_match": false
+      },
+      "actual": {
+        "returncode": 1,
+        "all_match": false,
+        "mismatches": [
+          {
+            "scenario_id": "normal_sampling_request",
+            "expected_decision": "block_missing_credentials",
+            "actual_decision": "dispatch_to_backend"
+          }
+        ]
+      }
+    },
+    {
+      "name": "failure_malformed_override_rejected",
+      "input": {
+        "override": "bad-format",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/Users/kanha/Desktop/SAI/generative-ai-for-beginners/06-text-generation-apps/applied-labs/r40-t044/example.py",
+          "--override-decision",
+          "bad-format"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "stderr_contains": "SCENARIO_ID=DECISION"
+      },
+      "actual": {
+        "returncode": 2,
+        "stderr": "usage: example.py [-h] [--override-decision OVERRIDE_DECISION]\n                  [--fail-on-mismatch]\nexample.py: error: --override-decision must use SCENARIO_ID=DECISION format"
+      }
+    },
+    {
+      "name": "deliberate_wrong_result_fails_unittest",
+      "input": {
+        "tampered_scenario": "missing_api_key_credential",
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "-c",
+          "import sys, unittest\nsys.path.insert(0, '06-text-generation-apps/applied-labs/r40-t044')\nfrom example import DEFAULT_SCENARIOS, PUBLISHED_DECISION_TABLE, check_decision_table\nclass DeliberateWrongCheck(unittest.TestCase):\n    def test_tampered_table(self):\n        tampered = dict(PUBLISHED_DECISION_TABLE)\n        tampered['missing_api_key_credential'] = 'dispatch_to_backend'\n        self.assertTrue(check_decision_table(DEFAULT_SCENARIOS, tampered)['all_match'])\nunittest.main()\n"
+        ]
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "test_count": 1,
+        "stderr_contains": "FAILED (failures=1)"
+      },
+      "actual": {
+        "returncode": 1,
+        "test_count": 1,
+        "stderr": "F\n======================================================================\nFAIL: test_tampered_table (__main__.DeliberateWrongCheck)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<string>\", line 8, in test_tampered_table\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)"
+      }
+    },
+    {
+      "name": "lesson_documentation_parity",
+      "input": {
+        "lesson_readme": "06-text-generation-apps/README.md",
+        "lab_readme": "06-text-generation-apps/applied-labs/r40-t044/README.md"
+      },
+      "expected": {
+        "lesson_has_tracked_link": true,
+        "both_have_exact_invocation": true,
+        "both_name_python_prerequisite": true,
+        "lab_json_matches_example": true
+      },
+      "actual": {
+        "lesson_has_tracked_link": true,
+        "both_have_exact_invocation": true,
+        "both_name_python_prerequisite": true,
+        "lab_json_matches_example": true
+      }
+    }
+  ],
+  "failures": []
+}
