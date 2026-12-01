@@ -343,6 +343,12 @@ while not generator.is_done():
 
 In addition to ONNX Runtime, Ollama, and Foundry Local reference methods, we can also complete the reference of quantitative models based on the model reference methods provided by different manufacturers. Such as Apple MLX framework with Apple Metal, Qualcomm QNN with NPU, Intel OpenVINO with CPU/GPU, etc. You can also get more content from [Phi-3 Cookbook](https://github.com/microsoft/phi-3cookbook?WT.mc_id=academic-105485-koreyst)
 
+## Applied Lab: Token-Budget Preflight State Trace
+
+The local [token-budget preflight example](./applied-labs/r40-t048/README.md?WT.mc_id=academic-105485-koreyst) records the intermediate tokenization and truncation state. With the prompt `one two three four` and budget `3`, whitespace splitting retains `one`, `two`, `three`, removes one token, and sets `truncated` to `true`. This whitespace tokenizer is a teaching approximation, not the model's real tokenizer.
+
+From the repository root, run `python3 19-slm/applied-labs/r40-t048/example.py --prompt "one two three four" --budget 3` with Python 3.9 or later. The standard-library example prints the state trace and final report; it does not load a model or measure a real model's context window.
+
 
 ## More
 
