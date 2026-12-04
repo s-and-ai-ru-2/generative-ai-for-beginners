@@ -1,0 +1,66 @@
+Mutated unittest exit code: 1
+test_before_after_equivalence_on_shared_fixtures (test_example.LaunchConfigValidationTests.test_before_after_equivalence_on_shared_fixtures) ... ok
+test_boundary_empty_args_and_omitted_env_succeed (test_example.LaunchConfigValidationTests.test_boundary_empty_args_and_omitted_env_succeed) ... ok
+test_cli_fresh_process_normal_and_failure_exit_codes (test_example.LaunchConfigValidationTests.test_cli_fresh_process_normal_and_failure_exit_codes) ... FAIL
+test_extra_unnamed_env_key_is_rejected_without_leaking_secret (test_example.LaunchConfigValidationTests.test_extra_unnamed_env_key_is_rejected_without_leaking_secret) ... ok
+test_extracted_redact_env_responsibility (test_example.LaunchConfigValidationTests.test_extracted_redact_env_responsibility) ... FAIL
+test_missing_and_empty_command_fail (test_example.LaunchConfigValidationTests.test_missing_and_empty_command_fail) ... ok
+test_missing_env_key_fails_without_leaking_other_secrets (test_example.LaunchConfigValidationTests.test_missing_env_key_fails_without_leaking_other_secrets) ... ok
+test_non_string_arg_item_or_bad_env_fails (test_example.LaunchConfigValidationTests.test_non_string_arg_item_or_bad_env_fails) ... ok
+test_single_string_args_fails (test_example.LaunchConfigValidationTests.test_single_string_args_fails) ... ok
+test_valid_fixture_produces_redacted_summary_without_launch (test_example.LaunchConfigValidationTests.test_valid_fixture_produces_redacted_summary_without_launch) ... FAIL
+
+======================================================================
+FAIL: test_cli_fresh_process_normal_and_failure_exit_codes (test_example.LaunchConfigValidationTests.test_cli_fresh_process_normal_and_failure_exit_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t056_mutation_4mvm33r3/test_example.py", line 202, in test_cli_fresh_process_normal_and_failure_exit_codes
+    self.assertEqual(payload["env"]["MODEL_API_KEY"], "***REDACTED***")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'demo-secret-key-not-real' != '***REDACTED***'
+- demo-secret-key-not-real
++ ***REDACTED***
+
+
+======================================================================
+FAIL: test_extracted_redact_env_responsibility (test_example.LaunchConfigValidationTests.test_extracted_redact_env_responsibility)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t056_mutation_4mvm33r3/test_example.py", line 139, in test_extracted_redact_env_responsibility
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        redacted,
+        ^^^^^^^^^
+        {"A_KEY": "***REDACTED***", "Z_KEY": "***REDACTED***"},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: {'A_KEY': 'secret-a', 'Z_KEY': 'secret-z'} != {'A_KEY': '***REDACTED***', 'Z_KEY': '***REDACTED***'}
+- {'A_KEY': 'secret-a', 'Z_KEY': 'secret-z'}
++ {'A_KEY': '***REDACTED***', 'Z_KEY': '***REDACTED***'}
+
+======================================================================
+FAIL: test_valid_fixture_produces_redacted_summary_without_launch (test_example.LaunchConfigValidationTests.test_valid_fixture_produces_redacted_summary_without_launch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/xp/6399wk7d6cl5y70_5vpy_6mw0000gp/T/r40_t056_mutation_4mvm33r3/test_example.py", line 40, in test_valid_fixture_produces_redacted_summary_without_launch
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        summary["env"],
+        ^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        },
+        ^^
+    )
+    ^
+AssertionError: {'LOC[16 chars]T': 'http://127.0.0.1:8080/v1', 'MODEL_API_KEY[25 chars]eal'} != {'LOC[16 chars]T': '***REDACTED***', 'MODEL_API_KEY': '***REDACTED***'}
++ {'LOCAL_MODEL_ENDPOINT': '***REDACTED***', 'MODEL_API_KEY': '***REDACTED***'}
+- {'LOCAL_MODEL_ENDPOINT': 'http://127.0.0.1:8080/v1',
+-  'MODEL_API_KEY': 'demo-secret-key-not-real'}
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.078s
+
+FAILED (failures=3)
+
+Mutation check PASSED: deliberate wrong result caused non-zero test failure.

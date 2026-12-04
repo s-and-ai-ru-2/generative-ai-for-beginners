@@ -1,0 +1,18 @@
+{
+  "status": "valid",
+  "launched": false,
+  "command": "python3",
+  "args": [
+    "-m",
+    "http.server",
+    "8080"
+  ],
+  "env": {
+    "LOCAL_MODEL_ENDPOINT": "***REDACTED***",
+    "MODEL_API_KEY": "***REDACTED***"
+  },
+  "env_keys": [
+    "LOCAL_MODEL_ENDPOINT",
+    "MODEL_API_KEY"
+  ]
+}

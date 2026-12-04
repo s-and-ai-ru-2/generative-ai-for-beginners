@@ -1,0 +1,9 @@
+{
+  "command": "python3",
+  "args": ["-m", "http.server", "8080"],
+  "env_keys": ["LOCAL_MODEL_ENDPOINT", "MODEL_API_KEY"],
+  "env": {
+    "LOCAL_MODEL_ENDPOINT": "http://127.0.0.1:8080/v1",
+    "MODEL_API_KEY": "demo-secret-key-not-real"
+  }
+}
